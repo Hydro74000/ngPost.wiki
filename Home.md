@@ -1,6 +1,6 @@
 <img align="left" width="80" height="80" src="https://raw.githubusercontent.com/disinclination/ngPost/master/src/resources/icons/ngPost.png" alt="ngPost">
 
-# ngPost v4.17
+# ngPost
 
 This application is a command line and sophisticated GUI Usenet poster for binaries developed using C++11 and Qt5. It is engineered for maximum speed while offering all the essential features to enable users to post data effortlessly and securely. 
 
