@@ -2,8 +2,6 @@
 
 # ngPost
 
-## Application Features
-
 ### Article Header Obfuscation
 - Full obfuscation using UUIDs for the subject and message ID, with a random poster.
 - **Note:** If the NZB file is lost, the post cannot be found on Usenet or indexers.
