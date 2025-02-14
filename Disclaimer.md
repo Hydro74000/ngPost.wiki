@@ -5,7 +5,7 @@
 
 **ngPost** is an open source software project developed for the purpose of facilitating secure and efficient posting of binaries to Usenet. This software is distributed with the intention of promoting legitimate use cases, such as:
 
-- Sharing open source software.
+- Sharing open source software, such as Linux OS ISO files.
 - Distributing educational materials and resources.
 - Uploading freely distributable media, such as public domain music, videos, and texts.
 - Archiving personal data with appropriate permissions.
