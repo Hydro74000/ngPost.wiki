@@ -1,11 +1,22 @@
-<img align="left" width="80" height="80" src="https://raw.githubusercontent.com/disinclination/ngPost/master/src/resources/icons/ngPost.png" alt="ngPost">
+<img align="left" width="80" height="80" src="https://raw.githubusercontent.com/Hydro74000/ngPost/master/src/resources/icons/ngPost.png" alt="ngPost">
 
 # ngPost
+
+### Scoped VPN Support (devel)
+- **Isolated Tunneling**: Only ngPost traffic is routed through the VPN, leaving the rest of the system unaffected.
+- **OpenVPN & WireGuard**: Native support for both backends.
+- **Per-Server Routing**: Enable VPN on a per-server basis.
+- **Auto-Connect/Disconnect**: Automatic VPN management based on queue activity.
+- See the [VPN Support](https://github.com/Hydro74000/ngPost/wiki/VPN-Support) page for more details.
 
 ### Article Header Obfuscation
 - Full obfuscation using UUIDs for the subject and message ID, with a random poster.
 - **Note:** If the NZB file is lost, the post cannot be found on Usenet or indexers.
 - Secure method with no need for file obfuscation or passwords.
+
+### Advanced NFO Management (v5.2+)
+- **Keep NFO Visible**: Option to keep the .nfo extension visible even when using filename obfuscation. This allows indexers to identify the content more easily while keeping the main data secure.
+- **Copy NFO with NZB**: Automatically copy the original .nfo file next to the generated NZB file, facilitating manual uploads to indexers.
 
 ### Posting Queue
 - Prepare multiple posts while others are uploading.
@@ -18,6 +29,7 @@
 ### Compression and Par2 Generation
 - Compress using RAR or 7zip with random name obfuscation and password protection.
 - Generate par2 files before posting.
+- **Auto-detection**: For AppImage and Windows, the application automatically detects embedded `rar` and `par2` binaries.
 
 ### History Logging
 - Record a history of posts in a CSV file.
@@ -31,7 +43,7 @@
 ### File and Server Support
 - Supports posting of multiple files and folders.
 - Multiple server connections supported, configurable via the config file or HMI.
-- SSL support for connections.
+- SSL support for connections (OpenSSL 3.x supported).
 
 ### Multi-threading Capabilities
 - Distribute connections across several threads.
