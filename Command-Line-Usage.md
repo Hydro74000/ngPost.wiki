@@ -72,8 +72,8 @@ Syntax: ngPost (options)* (-i <file or folder> | --auto <folder> | --monitor <fo
         -n or --connection : number of NNTP connections
 
 Examples:
-  - with VPN override: ngPost-v5.2.0-x86_64.AppImage -i /data/myPost --pack --vpn --vpn_profile Mullvad-NL
-  - with monitoring: ngPost-v5.2.0-x86_64.AppImage --monitor /data/folder1 --auto_compress --rm_posted --disp_progress files
-  - with auto post: ngPost-v5.2.0-x86_64.AppImage --auto /data/folder1 --compress --gen_par2 --gen_name --gen_pass --rar_size 42 --disp_progress files
-  - with NFO options: ngPost-v5.2.0-x86_64.AppImage -i /data/myPost --auto_compress --keep_nfo_extension --nzb_copy_nfo
+  - with VPN override: ngPost-v5.3.0-x86_64.AppImage -i /data/myPost --pack --vpn --vpn_profile Mullvad-NL
+  - with monitoring: ngPost-v5.3.0-x86_64.AppImage --monitor /data/folder1 --auto_compress --rm_posted --disp_progress files
+  - with auto post: ngPost-v5.3.0-x86_64.AppImage --auto /data/folder1 --compress --gen_par2 --gen_name --gen_pass --rar_size 42 --disp_progress files
+  - with NFO options: ngPost-v5.3.0-x86_64.AppImage -i /data/myPost --auto_compress --keep_nfo_extension --nzb_copy_nfo
 </pre>

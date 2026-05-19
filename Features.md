@@ -2,12 +2,12 @@
 
 # ngPost
 
-### Scoped VPN Support (devel)
+### Scoped VPN Support
 - **Isolated Tunneling**: Only ngPost traffic is routed through the VPN, leaving the rest of the system unaffected.
 - **OpenVPN & WireGuard**: Native support for both backends.
 - **Per-Server Routing**: Enable VPN on a per-server basis.
 - **Auto-Connect/Disconnect**: Automatic VPN management based on queue activity.
-- See the [VPN Support](https://github.com/Hydro74000/ngPost/wiki/VPN-Support) page for more details.
+- Available since v5.3.0. See the [VPN Support](https://github.com/Hydro74000/ngPost/wiki/VPN-Support) page for more details.
 
 ### Article Header Obfuscation
 - Full obfuscation using UUIDs for the subject and message ID, with a random poster.

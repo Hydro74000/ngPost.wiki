@@ -2,7 +2,7 @@
 
 # ngPost
 
-ngPost v5.2.0 is a high-speed command line and GUI Usenet poster for binaries, designed for secure and efficient data posting. Developed with C++17 and [Qt 6.8.2](https://www.qt.io/blog/qt-6.8.2-released), it features file compression, par2 file generation, and a posting queue for managing multiple uploads.
+ngPost v5.3.0 is a high-speed command line and GUI Usenet poster for binaries, designed for secure and efficient data posting. Developed with C++17 and [Qt 6.8.2](https://www.qt.io/blog/qt-6.8.2-released), it features file compression, par2 file generation, and a posting queue for managing multiple uploads.
 
 ![ngPost_v5.0.0](https://github.com/Hydro74000/ngPost/blob/rc-4.17/pics/ngPost_v4.17.png?raw=true)
 
@@ -13,7 +13,7 @@ While uploading the current post, the application simultaneously prepares the ne
 
 ### Key Features
 All the features are [highlighted here](https://github.com/Hydro74000/ngPost/wiki/Features). Some of the prominent ones being:
-- **Scoped VPN Support** (devel): route only ngPost traffic through OpenVPN or WireGuard. [Learn more](https://github.com/Hydro74000/ngPost/wiki/VPN-Support).
+- **Scoped VPN Support**: route only ngPost traffic through OpenVPN or WireGuard. [Learn more](https://github.com/Hydro74000/ngPost/wiki/VPN-Support).
 - **Full obfuscation** of the post (UUID subjects/message-IDs).
 - **Advanced NFO management**: keep .nfo extensions visible and auto-copy NFO next to NZB.
 - **Built-in posting queue**: allows for the addition of items to the queue whilst the queue is processing.
