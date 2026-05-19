@@ -11,6 +11,8 @@ Starting with v5.3.0, ngPost introduces **Scoped VPN Routing**. Unlike tradition
 - **Auto-Connect/Disconnect**: The VPN can automatically start when an upload begins and stop when the queue is empty (after a 30s grace period).
 - **Secure Credential Storage**: Uses the system keychain (via QtKeychain) to store VPN credentials.
 
+![VPN Settings dialog](https://github.com/Hydro74000/ngPost/blob/master/pics/ngPost_v5.3.0_vpn.png?raw=true)
+
 ---
 
 ### Setup and Installation
