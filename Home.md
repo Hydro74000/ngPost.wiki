@@ -4,7 +4,7 @@
 
 ngPost v5.3.0 is a high-speed command line and GUI Usenet poster for binaries, designed for secure and efficient data posting. Developed with C++17 and [Qt 6.8.2](https://www.qt.io/blog/qt-6.8.2-released), it features file compression, par2 file generation, and a posting queue for managing multiple uploads.
 
-![ngPost_v5.0.0](https://github.com/Hydro74000/ngPost/blob/rc-4.17/pics/ngPost_v4.17.png?raw=true)
+![ngPost_v5.3.0](https://github.com/Hydro74000/ngPost/blob/master/pics/ngPost_v5.3.0.png?raw=true)
 
 ### Overview
 The tool can compress files using an external `rar` binary and generate `par2` files prior to posting. For AppImage and Windows users, the application now automatically detects embedded `rar` and `par2` binaries if available. It includes a posting queue feature that allows for the preparation of multiple posts, particularly efficient through the GUI's tab functionality. 
