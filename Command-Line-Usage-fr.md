@@ -10,7 +10,7 @@ Langues: [English](Command-Line-Usage) | Français
 Syntaxe : ngPost (options)* (-i &lt;fichier ou dossier&gt; | --auto &lt;dossier&gt; | --monitor &lt;dossier&gt;)+
         --help             : aide : affiche la syntaxe
         -v ou --version    : version de l'application
-        -c ou --conf       : utilise un fichier de configuration (sinon, ngPost essaie de charger $HOME/.ngPost)
+        -c ou --conf       : utilise un fichier de configuration (sinon, ngPost utilise le chemin de configuration utilisateur decrit ci-dessous)
         --disp_progress    : affiche la barre de progression en ligne de commande : NONE (defaut), BAR ou FILES
         -d ou --debug      : affiche des informations supplementaires
         --fulldebug        : affiche toutes les informations de debug
@@ -179,3 +179,23 @@ ngPost --history_import_csv /path/to/POST_HISTORY.csv
 ```
 
 Le fichier CSV original est conserve ; ngPost l'importe aussi automatiquement au premier lancement.
+
+## Chemin de configuration et migration de l'ancien fichier
+
+Depuis la **v5.4.0**, le fichier de configuration par defaut a ete deplace de l'ancien emplacement vers un dossier de configuration utilisateur dedie a l'application :
+
+| Plateforme | Nouveau chemin de configuration par defaut | Ancien chemin |
+|------------|--------------------------------------------|---------------|
+| Linux      | `$XDG_CONFIG_HOME/ngPost/ngPost.conf` ou `~/.config/ngPost/ngPost.conf` | `~/.ngPost` |
+| Windows    | `%LOCALAPPDATA%\ngPost\ngPost.conf` | `ngPost.conf` a cote de l'executable |
+| macOS      | `~/Library/Application Support/ngPost/ngPost.conf` | `~/.ngPost` |
+
+Au premier lancement, si une ancienne configuration existe et que le nouveau fichier n'existe pas encore, ngPost copie l'ancien fichier vers le nouvel emplacement et conserve le fichier original. Les anciennes versions de ngPost restent ainsi utilisables pendant que la v5.4+ adopte la nouvelle organisation.
+
+Le meme dossier de configuration sert aussi aux donnees utilisateur associees, notamment les profils VPN et la base d'historique structuree par defaut `ngPost_history.sqlite`.
+
+Vous pouvez toujours forcer explicitement un fichier de configuration avec :
+
+```bash
+ngPost -c /path/to/ngPost.conf
+```

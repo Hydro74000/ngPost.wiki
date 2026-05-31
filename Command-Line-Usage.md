@@ -10,7 +10,7 @@ Languages: English | [Français](Command-Line-Usage-fr)
 Syntax: ngPost (options)* (-i <file or folder> | --auto <folder> | --monitor <folder>)+
         --help             : Help: display syntax
         -v or --version    : app version
-        -c or --conf       : use configuration file (if not provided, we try to load $HOME/.ngPost)
+        -c or --conf       : use configuration file (if not provided, ngPost uses the per-user config path described below)
         --disp_progress    : display cmd progressbar: NONE (default), BAR or FILES
         -d or --debug      : display extra information
         --fulldebug        : display full debug information
@@ -186,3 +186,23 @@ ngPost --history_import_csv /path/to/POST_HISTORY.csv
 ```
 
 The original CSV file is preserved; ngPost also imports it automatically on first launch.
+
+## Configuration path and legacy migration
+
+Since **v5.4.0**, the default configuration file moved from the old legacy location to a per-user application configuration directory:
+
+| Platform | New default config path | Legacy path |
+|----------|-------------------------|-------------|
+| Linux    | `$XDG_CONFIG_HOME/ngPost/ngPost.conf` or `~/.config/ngPost/ngPost.conf` | `~/.ngPost` |
+| Windows  | `%LOCALAPPDATA%\ngPost\ngPost.conf` | `ngPost.conf` next to the executable |
+| macOS    | `~/Library/Application Support/ngPost/ngPost.conf` | `~/.ngPost` |
+
+On first launch, if a legacy configuration exists and the new file does not, ngPost copies the legacy file to the new location and keeps the original file in place. This keeps older ngPost versions usable while allowing v5.4+ to use the new layout.
+
+The same configuration directory is also used for related per-user data, including VPN profile files and the default structured history database `ngPost_history.sqlite`.
+
+You can still override the configuration file explicitly with:
+
+```bash
+ngPost -c /path/to/ngPost.conf
+```
