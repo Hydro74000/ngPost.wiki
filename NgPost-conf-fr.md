@@ -34,7 +34,7 @@ useVpn = false
 - Utilisez `CLE = valeur`.
 - Les lignes vides et les lignes commençant par `#` ou `/` sont ignorées.
 - Les booléens acceptent `true`, `on` ou `1` ; la plupart des autres valeurs sont considérées comme fausses.
-- Répétez `NZB_POST_CMD` pour lancer plusieurs commandes après post.
+- Vous pouvez définir plusieurs lignes `NZB_POST_CMD` : chaque ligne ajoute une commande exécutée après chaque post.
 - Répétez `[server]` pour configurer plusieurs fournisseurs NNTP.
 - Répétez `[vpn_profile]` pour configurer plusieurs profils VPN.
 
@@ -58,7 +58,7 @@ useVpn = false
 | `PROXY_SOCKS5` | `PROXY_SOCKS5 = user:pass@host:1080` | Proxy SOCKS5 pour le trafic réseau. |
 | `SHUTDOWN_CMD` | `SHUTDOWN_CMD = sudo -n shutdown -h now` | Commande exécutée quand la file d'attente est terminée. |
 | `NZB_UPLOAD_URL` | `NZB_UPLOAD_URL = https://example/upload` | Upload des NZB générés vers `http`, `https` ou `ftp`. |
-| `NZB_POST_CMD` | `NZB_POST_CMD = script "__nzbPath__"` | Commande lancée après chaque post. Peut être répétée. |
+| `NZB_POST_CMD` | `NZB_POST_CMD = script "__nzbPath__"` | Commande lancée après chaque post. Définissez plusieurs lignes `NZB_POST_CMD` pour lancer plusieurs commandes. |
 | `NZB_RM_ACCENTS` | `NZB_RM_ACCENTS = true` | Supprime les accents et caractères spéciaux des noms de NZB. |
 | `AUTO_CLOSE_TABS` | `AUTO_CLOSE_TABS = true` | Interface graphique : ferme automatiquement les onglets de post rapide réussis. |
 | `CHECK_FOR_UPDATES` | `CHECK_FOR_UPDATES = true` | Vérifie une fois par jour s'il existe une nouvelle version sur GitHub. |
@@ -176,6 +176,8 @@ has_auth = false
 
 `NZB_POST_CMD` peut utiliser ces placeholders :
 
+Si plusieurs lignes `NZB_POST_CMD` sont présentes, ngPost les exécute toutes après chaque post, dans l'ordre où elles apparaissent dans le fichier de configuration.
+
 | Placeholder | Signification |
 |-------------|---------------|
 | `__nzbPath__` | Chemin complet du NZB écrit. |
@@ -194,6 +196,15 @@ Exemple :
 NZB_POST_CMD = curl -X POST -F "file=@__nzbPath__" -F "api=12345" https://example/post-api
 NZB_POST_CMD = ~/scripts/postNZB.sh "__nzbPath__" "__groups__" __rarName__ __rarPass__
 ```
+
+Exemple pratique : copier le NZB dans un dossier d'archive, puis notifier un script maison.
+
+```ini
+NZB_POST_CMD = cp "__nzbPath__" "/data/archive-nzbs/"
+NZB_POST_CMD = ~/scripts/notify-post.sh "__nzbName__" "__groups__" "__rarName__" "__rarPass__"
+```
+
+Dans cet exemple, les deux commandes sont lancées après chaque post. La première archive le fichier NZB généré ; la seconde appelle un script avec le nom du post, les groupes, le nom d'archive et le mot de passe.
 
 ## Exemples complets
 
