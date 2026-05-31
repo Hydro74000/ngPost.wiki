@@ -2,6 +2,8 @@
 
 # ngPost
 
+Languages: English | [Français](Command-Line-Usage-fr)
+
 ## Command Line Usage
 
 <pre>
@@ -15,6 +17,24 @@ Syntax: ngPost (options)* (-i <file or folder> | --auto <folder> | --monitor <fo
         -l or --lang       : application language
         --check            : check nzb file (if articles are available on Usenet)
         -q or --quiet      : quiet mode (no output on stdout)
+
+// structured post history &amp; article-level resume (SQLite database)
+// every option below accepts both the _ and - form (e.g. --history_show or --history-show)
+        --history             : list the structured post history (add --json for machine-readable output)
+        --history_show &lt;id&gt;   : show the details of one history post
+        --history_import_csv &lt;file&gt; : import a legacy POST_HISTORY csv into the database
+        --regenerate_nzb &lt;id&gt; : regenerate an nzb from the history (use -o to set the output path)
+        --include_password    : include the stored archive password in regenerated/shown output
+        --post_db &lt;file&gt;      : path to the structured SQLite history database
+        --resume_list         : list resumable or partial posts (add --json)
+        --resume_check &lt;id&gt;   : show the resume status for one post
+        --resume_post &lt;ids&gt;   : resume one or several post ids (coma separated)
+        --resume_all          : resume all resumable posts
+        --resume_abandon &lt;id&gt; : mark an incomplete post as abandoned (requires --yes)
+        --resume_purge &lt;id&gt;   : purge the technical resume data of a post (requires --yes)
+        --dry_run             : simulate a resume command without actually posting
+        --yes                 : assume yes for non-interactive destructive commands
+        --json                : emit JSON output for script usage
 
 // automated posting (scanning and/or monitoring)
         --auto             : parse directory and post every file/folder separately. You must use --compress, should add --gen_par2, --gen_name and --gen_pass
@@ -56,6 +76,7 @@ Syntax: ngPost (options)* (-i <file or folder> | --auto <folder> | --monitor <fo
 // NFO options
         --keep_nfo_extension: Keep the .nfo extension visible when obfuscating file names
         --nzb_copy_nfo     : Copy the original .nfo file next to the generated nzb
+        --auto_include_nfo : auto-post: include a sibling .nfo (same name, different extension) in the same post
 
 // VPN overrides (one-shot for this run, not saved to config)
         --vpn              : Force all NNTP connections through the configured VPN (master switch ON)
@@ -72,8 +93,96 @@ Syntax: ngPost (options)* (-i <file or folder> | --auto <folder> | --monitor <fo
         -n or --connection : number of NNTP connections
 
 Examples:
-  - with VPN override: ngPost-v5.3.0-x86_64.AppImage -i /data/myPost --pack --vpn --vpn_profile Mullvad-NL
-  - with monitoring: ngPost-v5.3.0-x86_64.AppImage --monitor /data/folder1 --auto_compress --rm_posted --disp_progress files
-  - with auto post: ngPost-v5.3.0-x86_64.AppImage --auto /data/folder1 --compress --gen_par2 --gen_name --gen_pass --rar_size 42 --disp_progress files
-  - with NFO options: ngPost-v5.3.0-x86_64.AppImage -i /data/myPost --auto_compress --keep_nfo_extension --nzb_copy_nfo
+  - with VPN override: ngPost-v5.4.0-x86_64.AppImage -i /data/myPost --pack --vpn --vpn_profile Mullvad-NL
+  - with monitoring: ngPost-v5.4.0-x86_64.AppImage --monitor /data/folder1 --auto_compress --rm_posted --disp_progress files
+  - with auto post: ngPost-v5.4.0-x86_64.AppImage --auto /data/folder1 --compress --gen_par2 --gen_name --gen_pass --rar_size 42 --disp_progress files
+  - with NFO options: ngPost-v5.4.0-x86_64.AppImage -i /data/myPost --auto_compress --keep_nfo_extension --nzb_copy_nfo
+  - list history as JSON: ngPost-v5.4.0-x86_64.AppImage --history --json
+  - resume a failed post: ngPost-v5.4.0-x86_64.AppImage --resume_post 42
 </pre>
+
+## History &amp; Resume (CLI)
+
+Since **v5.4.0**, ngPost records every post in a structured **SQLite database** (replacing the
+old CSV `POST_HISTORY` file, which can still be imported with `--history_import_csv`). The
+database tracks each post down to the individual article, which makes it possible to inspect
+the history, regenerate an NZB, or resume a partial/failed post directly from the command line.
+
+By default the database lives next to the configuration:
+
+| Platform | Default path |
+|----------|--------------|
+| Linux    | `~/.config/ngPost/ngPost_history.sqlite` |
+| Windows  | `%LOCALAPPDATA%\ngPost\ngPost_history.sqlite` |
+| macOS    | `~/Library/Application Support/ngPost/ngPost_history.sqlite` |
+
+Use `--post_db <file>` (or the `POST_DB` config keyword) to point to another database.
+
+> **Note:** every option accepts both the underscore and dash form, e.g. `--history_show` or
+> `--history-show`.
+
+### Reading the history
+
+```bash
+# list all posts (TSV columns: id, status, created, name, groups, password)
+ngPost --history
+
+# same list as compact JSON for scripting
+ngPost --history --json
+
+# full details of one post (files, nzb path, archive name, article counts)
+ngPost --history_show 42
+ngPost --history_show 42 --include_password   # reveal the stored archive password
+```
+
+The JSON objects returned by `--history` expose: `id`, `name`, `status`, `groups`,
+`created_at`, `has_password` and `password_stored`. This pairs nicely with `jq`:
+
+```bash
+# names of every completed post
+ngPost --history --json | jq -r '.[] | select(.status=="done") | .name'
+```
+
+Because it is plain SQLite, you can also query the database directly:
+
+```bash
+sqlite3 ~/.config/ngPost/ngPost_history.sqlite \
+  "SELECT id, status, created_at, nzb_name FROM posts ORDER BY id DESC LIMIT 20;"
+```
+
+### Regenerating an NZB
+
+```bash
+ngPost --regenerate_nzb 42 -o /path/to/output.nzb
+ngPost --regenerate_nzb 42 -o output.nzb --include_password
+```
+
+### Resuming partial or failed posts
+
+When a post is interrupted (network loss, crash, …), the articles that never reached the
+server are flagged and can be re-posted with a fresh Message-ID — no need to re-upload the
+whole archive.
+
+```bash
+ngPost --resume_list                 # show resumable / partial posts (add --json)
+ngPost --resume_check 42             # show the resume status of one post
+ngPost --resume_post 42              # resume one post
+ngPost --resume_post 42,43,57        # resume several posts (coma separated)
+ngPost --resume_all                  # resume everything that is resumable
+ngPost --resume_post 42 --dry_run    # show what would be re-posted, without posting
+```
+
+### Maintenance (destructive — require `--yes`)
+
+```bash
+ngPost --resume_abandon 42 --yes     # mark an incomplete post as abandoned
+ngPost --resume_purge 42 --yes       # drop the technical resume data of a post
+```
+
+### Migrating the legacy CSV
+
+```bash
+ngPost --history_import_csv /path/to/POST_HISTORY.csv
+```
+
+The original CSV file is preserved; ngPost also imports it automatically on first launch.

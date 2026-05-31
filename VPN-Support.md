@@ -2,6 +2,8 @@
 
 # VPN Support
 
+Languages: English | [Français](VPN-Support-fr)
+
 Starting with v5.3.0, ngPost introduces **Scoped VPN Routing**. Unlike traditional VPN clients that route your entire computer's traffic through the tunnel, ngPost can isolate the VPN tunnel so that **only your Usenet uploads** use it. Everything else on your system (web browsing, streaming, etc.) continues to use your normal internet connection.
 
 ### Key Features

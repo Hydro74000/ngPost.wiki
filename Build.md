@@ -2,13 +2,16 @@
 
 # ngPost
 
+Languages: English | [Français](Build-fr)
+
 ## How to Build
 
 ### Dependencies
 To successfully build the application, ensure that the following dependencies are installed:
 
 - **build-essential**: Includes C++ compiler (C++17 support required), libstdc++, make, etc.
-- **qt6-base-dev**: Contains Qt6 libraries and headers (v6.8.2 recommended).
+- **qt6-base-dev**: Contains Qt6 libraries and headers (v6.8.2 recommended). Provides the Qt **Sql** module used by the structured post history (on some distros the SQLite driver is a separate package, e.g. `libqt6sql6-sqlite`).
+- **qt6-charts-dev** (or **qt6-charts-devel**): Required for the post history statistics charts (GUI build, since v5.4).
 - **qt6-tools-dev**: For development tools like qmake.
 - **libssl-dev**: Version 3.x is now the standard on modern systems.
 - **libqt6keychain6-dev** (or **qtkeychain-qt6-devel**): Required for secure VPN credential storage.
