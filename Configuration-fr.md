@@ -72,3 +72,5 @@ Consultez [Historique et reprise](History-and-Resume-fr) pour le workflow comple
 | `VPN_AUTO_CONNECT` | Démarre/arrête automatiquement le profil VPN configuré lorsque nécessaire. |
 
 Pour toutes les options CLI et d'automatisation, consultez [Ligne de commande](Command-Line-Usage-fr).
+
+Pour la référence complète du fichier de configuration, avec toutes les clés supportées et des exemples, consultez [Référence ngPost.conf](NgPost-conf-fr).
