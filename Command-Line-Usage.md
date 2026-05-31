@@ -6,6 +6,14 @@ Languages: English | [Français](Command-Line-Usage-fr)
 
 ## Command Line Usage
 
+This page is the complete CLI reference. For guided explanations, see [Configuration](Configuration) and [History and resume](History-and-Resume).
+
+On this page:
+
+- [Full syntax](#command-line-usage)
+- [History and resume CLI](#history--resume-cli)
+- [Configuration path and migration](#configuration-path-and-legacy-migration)
+
 <pre>
 Syntax: ngPost (options)* (-i <file or folder> | --auto <folder> | --monitor <folder>)+
         --help             : Help: display syntax

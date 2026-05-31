@@ -4,6 +4,13 @@
 
 Langues: [English](VPN-Support) | Français
 
+Dans cette page :
+
+- [Ce que fait le routage VPN cible](#fonctionnalites-principales)
+- [Configuration et installation](#configuration-et-installation)
+- [Utiliser le VPN](#utiliser-le-vpn)
+- [Details techniques](#details-techniques)
+
 A partir de la v5.3.0, ngPost introduit le **routage VPN cible**. Contrairement aux clients VPN traditionnels qui font passer tout le trafic de votre ordinateur dans le tunnel, ngPost peut isoler le tunnel VPN afin que **seuls vos uploads Usenet** l'utilisent. Tout le reste du systeme (navigation web, streaming, etc.) continue d'utiliser votre connexion Internet normale.
 
 ### Fonctionnalites principales

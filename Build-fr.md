@@ -6,6 +6,13 @@ Langues: [English](Build) | Français
 
 ## Comment compiler
 
+Parcours de compilation :
+
+- [Installer les dependances](#dependances)
+- [Compiler l'application](#processus-de-compilation)
+- [Installer les exigences VPN](#exigences-dexecution-pour-le-vpn)
+- [Creer une AppImage](#packaging-linux-appimage)
+
 ### Dependances
 Pour compiler correctement l'application, assurez-vous que les dependances suivantes sont installees :
 

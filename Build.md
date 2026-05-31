@@ -6,6 +6,13 @@ Languages: English | [Français](Build-fr)
 
 ## How to Build
 
+Build flow:
+
+- [Install dependencies](#dependencies)
+- [Compile the application](#build-process)
+- [Install VPN runtime requirements](#runtime-requirements-for-vpn)
+- [Package an AppImage](#packaging-linux-appimage)
+
 ### Dependencies
 To successfully build the application, ensure that the following dependencies are installed:
 

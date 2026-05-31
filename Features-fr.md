@@ -4,6 +4,16 @@
 
 Langues: [English](Features) | Français
 
+Cette page donne une vue d'ensemble des fonctionnalités. Pour les pages orientées configuration, consultez [Configuration](Configuration-fr), [Historique et reprise](History-and-Resume-fr) ou [Support VPN](VPN-Support-fr).
+
+Domaines :
+
+- [Sécurité et confidentialité](#support-vpn-cible)
+- [Workflow de post](#file-dattente)
+- [Automatisation et packaging](#automatisation-des-posts)
+- [Historique et récupération](#historique-structure-et-reprise-v54)
+- [Performance et fiabilité](#capacites-multithread)
+
 ### Support VPN cible
 - **Tunnel isole** : seul le trafic de ngPost est route via le VPN ; le reste du systeme n'est pas affecte.
 - **OpenVPN et WireGuard** : support natif des deux backends.
@@ -38,7 +48,7 @@ Langues: [English](Features) | Français
 - **Reprise au niveau des articles** : republie uniquement les articles echoues ou perdus, avec un nouveau Message-ID ; inutile de reuploader toute l'archive.
 - **Regeneration de NZB** : reconstruit un fichier NZB complet depuis l'historique a tout moment, y compris en ligne de commande.
 - **Onglet Historique dans l'interface** : parcourez les posts, consultez les graphiques statistiques et gerez les reprises ; la selection multiple et la touche `Del` suppriment les entrees.
-- **Controle complet en CLI** : listez, inspectez, regenerez et reprenez depuis la ligne de commande (`--history`, `--history_show`, `--regenerate_nzb`, `--resume_list`, `--resume_post`, etc., plus `--json` pour les scripts). Consultez la page [Utilisation en ligne de commande](https://github.com/Hydro74000/ngPost/wiki/Command-Line-Usage-fr#historique--reprise-cli).
+- **Controle complet en CLI** : listez, inspectez, regenerez et reprenez depuis la ligne de commande (`--history`, `--history_show`, `--regenerate_nzb`, `--resume_list`, `--resume_post`, etc., plus `--json` pour les scripts). Consultez la page [Historique et reprise](https://github.com/Hydro74000/ngPost/wiki/History-and-Resume-fr).
 - **Import de l'ancien CSV** : l'historique CSV existant est importe automatiquement au premier lancement (le fichier original est conserve) ; un import manuel avec `--history_import_csv` est aussi disponible.
 - **Mots de passe d'archive** : stockes par defaut dans l'historique, masques dans l'interface/CLI/exports, et inclus dans les NZB regeneres uniquement sur demande explicite (`--include_password`).
 

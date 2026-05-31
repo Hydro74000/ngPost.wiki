@@ -6,6 +6,14 @@ Langues: [English](Command-Line-Usage) | Français
 
 ## Utilisation en ligne de commande
 
+Cette page est la référence complète de la CLI. Pour des explications guidées, consultez [Configuration](Configuration-fr) et [Historique et reprise](History-and-Resume-fr).
+
+Dans cette page :
+
+- [Syntaxe complète](#utilisation-en-ligne-de-commande)
+- [Historique et reprise en CLI](#historique--reprise-cli)
+- [Chemin de configuration et migration](#chemin-de-configuration-et-migration-de-lancien-fichier)
+
 <pre>
 Syntaxe : ngPost (options)* (-i &lt;fichier ou dossier&gt; | --auto &lt;dossier&gt; | --monitor &lt;dossier&gt;)+
         --help             : aide : affiche la syntaxe

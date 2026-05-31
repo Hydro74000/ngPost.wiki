@@ -13,10 +13,19 @@ L'outil peut compresser les fichiers avec un binaire externe `rar` et generer de
 
 Pendant l'envoi du post en cours, l'application prepare simultanement le suivant en gerant la compression et la generation des fichiers par2. Elle propose aussi des fonctions d'automatisation en scannant des dossiers et en postant chaque fichier ou dossier individuellement apres compression, avec possibilite d'utiliser des noms d'archives et mots de passe aleatoires, puis de generer les fichiers par2.
 
+### Carte de la documentation
+Commencez par le parcours qui correspond à votre besoin :
+
+- **Installer ou compiler ngPost** : [Compiler et installer](Build-fr)
+- **Configurer l'application** : [Configuration](Configuration-fr)
+- **Utiliser la CLI** : [Ligne de commande](Command-Line-Usage-fr)
+- **Comprendre l'historique SQLite et la reprise** : [Historique et reprise](History-and-Resume-fr)
+- **Router uniquement ngPost via un VPN** : [Support VPN](VPN-Support-fr)
+
 ### Fonctionnalites principales
 Toutes les fonctionnalites sont [detaillees ici](https://github.com/Hydro74000/ngPost/wiki/Features-fr). Parmi les plus importantes :
 - **Support VPN cible** : route uniquement le trafic de ngPost via OpenVPN ou WireGuard. [En savoir plus](https://github.com/Hydro74000/ngPost/wiki/VPN-Support-fr).
-- **Historique structure et reprise au niveau des articles** (v5.4+) : historique SQLite, regeneration de NZB et controle en ligne de commande. [En savoir plus](https://github.com/Hydro74000/ngPost/wiki/Command-Line-Usage-fr#historique--reprise-cli).
+- **Historique structure et reprise au niveau des articles** (v5.4+) : historique SQLite, regeneration de NZB et controle en ligne de commande. [En savoir plus](https://github.com/Hydro74000/ngPost/wiki/History-and-Resume-fr).
 - **Obfuscation complete** du post (sujets et Message-IDs en UUID).
 - **Gestion NFO avancee** : conserve l'extension .nfo visible et copie automatiquement le NFO a cote du NZB.
 - **File d'attente integree** : permet d'ajouter des elements pendant le traitement de la file.
@@ -27,6 +36,7 @@ Toutes les fonctionnalites sont [detaillees ici](https://github.com/Hydro74000/n
 ### Demarrage
 - **Versions publiees** : [disponibles ici](https://github.com/Hydro74000/ngPost/releases) pour Linux, Windows et macOS.
 - **Compilation** : pour compiler le projet vous-meme, consultez [le wiki](https://github.com/Hydro74000/ngPost/wiki/Build-fr).
+- **Configuration** : [chemins par défaut, migration et options utiles](https://github.com/Hydro74000/ngPost/wiki/Configuration-fr).
 - **Ligne de commande** : [consultez le wiki](https://github.com/Hydro74000/ngPost/wiki/Command-Line-Usage-fr).
 
 ### Remerciements

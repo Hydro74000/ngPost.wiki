@@ -4,6 +4,16 @@
 
 Languages: English | [Français](Features-fr)
 
+This page is a feature overview. For setup-oriented pages, use [Configuration](Configuration), [History and resume](History-and-Resume), or [VPN support](VPN-Support).
+
+Feature areas:
+
+- [Security and privacy](#scoped-vpn-support)
+- [Posting workflow](#posting-queue)
+- [Automation and packaging](#post-automation)
+- [History and recovery](#structured-post-history--resume-v54)
+- [Performance and reliability](#multi-threading-capabilities)
+
 ### Scoped VPN Support
 - **Isolated Tunneling**: Only ngPost traffic is routed through the VPN, leaving the rest of the system unaffected.
 - **OpenVPN & WireGuard**: Native support for both backends.
@@ -38,7 +48,7 @@ Languages: English | [Français](Features-fr)
 - **Article-level resume**: re-post only the articles that failed or were lost, with a fresh Message-ID — no need to re-upload the whole archive.
 - **NZB regeneration**: rebuild a complete NZB file from the history at any time, including from the CLI.
 - **History GUI tab**: browse posts, view statistics charts, and manage resumes; multi-selection and the `Del` key remove entries.
-- **Full CLI control**: list, inspect, regenerate and resume from the command line (`--history`, `--history_show`, `--regenerate_nzb`, `--resume_list`, `--resume_post`, …, plus `--json` for scripting). See the [Command Line Usage](https://github.com/Hydro74000/ngPost/wiki/Command-Line-Usage#history--resume-cli) page.
+- **Full CLI control**: list, inspect, regenerate and resume from the command line (`--history`, `--history_show`, `--regenerate_nzb`, `--resume_list`, `--resume_post`, …, plus `--json` for scripting). See the [History and resume](https://github.com/Hydro74000/ngPost/wiki/History-and-Resume) page.
 - **Legacy CSV import**: existing CSV history is imported automatically on first launch (original file preserved); a manual `--history_import_csv` is also available.
 - **Archive passwords**: stored in the history by default, masked in the UI/CLI/exports, and included in regenerated NZBs only on explicit request (`--include_password`).
 
