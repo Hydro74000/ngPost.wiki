@@ -165,6 +165,24 @@ ngPost --regenerate_nzb 42 -o /path/to/output.nzb
 ngPost --regenerate_nzb 42 -o output.nzb --include_password
 ```
 
+### Exporting a post info file
+
+The record sheet of a post already in the history, from a model you provide.
+
+```bash
+# into a file
+ngPost --export_post_info 42 --post_info_template my_sheet.txt -o sheet.txt
+
+# to stdout, so it can be piped: only the sheet goes there
+ngPost --export_post_info 42 --post_info_template my_sheet.txt
+```
+
+For a post made before this feature existed, the par2 percentage, the source
+name and your own metadata come out empty, and ngPost says so on stderr.
+
+The same model is used automatically after each post when `POST_INFO_TEMPLATE`
+is set. Metadata are given with `--post_meta "name=value"` (private) or
+`-m "name=value"` (also published in the NZB). See [Post info files](Post-Info-Files).
 ### Resuming partial or failed posts
 
 When a post is interrupted (network loss, crash, …), the articles that never reached the

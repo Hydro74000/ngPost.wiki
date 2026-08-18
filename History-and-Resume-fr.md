@@ -31,7 +31,7 @@ L'ancien `POST_HISTORY` CSV était utile comme journal simple, mais il ne pouvai
 
 ## Workflow dans l'interface graphique
 
-Utilisez l'onglet **History** pour parcourir les posts, filtrer les résultats, inspecter les détails, régénérer des NZB, copier ou purger les mots de passe stockés, et gérer les posts pouvant être repris.
+Utilisez l'onglet **History** pour parcourir les posts, filtrer les résultats, inspecter les détails, régénérer des NZB, exporter une fiche de post, copier ou purger les mots de passe stockés, et gérer les posts pouvant être repris.
 
 La vue de reprise indique si un post est totalement reprenable, partiellement reprenable ou non reprenable, avec le nombre d'articles pour décider quoi faire avant tout nouvel envoi.
 
@@ -41,12 +41,15 @@ La vue de reprise indique si un post est totalement reprenable, partiellement re
 ngPost --history
 ngPost --history_show 42
 ngPost --regenerate_nzb 42 -o output.nzb
+ngPost --export_post_info 42 --post_info_template ma_fiche.txt -o fiche.txt
 ngPost --resume_list
 ngPost --resume_check 42
 ngPost --resume_post 42
 ```
 
 Ajoutez `--json` aux commandes de liste/vérification lorsque vous voulez une sortie lisible par des scripts.
+
+*Exporter la fiche…* (bouton ou clic droit dans l'onglet History, `--export_post_info` en ligne de commande) écrit la fiche d'un ancien post à partir d'un modèle que vous fournissez. Les posts réalisés avant l'existence de cette fonctionnalité n'ont ni pourcentage par2, ni nom source, ni métadonnées enregistrés : ces lignes ressortent vides, et ngPost le signale. Voir [Fiches de post](Post-Info-Files-fr).
 
 ## Importer l'ancien historique CSV
 

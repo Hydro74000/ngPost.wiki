@@ -160,6 +160,28 @@ ngPost --regenerate_nzb 42 -o /path/to/output.nzb
 ngPost --regenerate_nzb 42 -o output.nzb --include_password
 ```
 
+### Exporter une fiche de post
+
+La fiche d'un post deja present dans l'historique, a partir d'un modele que vous
+fournissez.
+
+```bash
+# dans un fichier
+ngPost --export_post_info 42 --post_info_template ma_fiche.txt -o fiche.txt
+
+# sur la sortie standard, pour la rediriger : seule la fiche y va
+ngPost --export_post_info 42 --post_info_template ma_fiche.txt
+```
+
+Pour un post realise avant l'existence de cette fonctionnalite, le pourcentage
+par2, le nom source et vos propres metadonnees ressortent vides, et ngPost le
+signale sur la sortie d'erreur.
+
+Le meme modele est utilise automatiquement apres chaque post quand
+`POST_INFO_TEMPLATE` est renseigne. Les metadonnees se donnent avec
+`--post_meta "nom=valeur"` (prive) ou `-m "nom=valeur"` (publie aussi dans le
+NZB). Voir [Fiches de post](Post-Info-Files-fr).
+
 ### Reprendre des posts partiels ou echoues
 
 Lorsqu'un post est interrompu (perte reseau, crash, etc.), les articles qui n'ont jamais atteint le serveur sont marques et peuvent etre repostes avec un nouveau Message-ID, sans devoir reuploader toute l'archive.

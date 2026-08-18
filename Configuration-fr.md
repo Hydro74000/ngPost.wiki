@@ -70,6 +70,19 @@ Consultez [Historique et reprise](History-and-Resume-fr) pour le workflow comple
 | `POST_DB` | Chemin de la base SQLite d'historique structurée. |
 | `RAR_PATH`, `PAR2_PATH` | Chemins des outils externes lorsque les outils intégrés ne sont pas utilisés. |
 | `VPN_AUTO_CONNECT` | Démarre/arrête automatiquement le profil VPN configuré lorsque nécessaire. |
+| `POST_INFO_TEMPLATE` | Modèle utilisé pour écrire une fiche après chaque post. |
+
+## Fiches de post
+
+ngPost peut écrire un petit fichier texte à côté de chaque NZB, décrivant le
+post : nom, taille, nom d'archive, plus votre propre titre, lien vers un portail
+ou catégorie. Certains index Usenet réclament ce genre de fiche.
+
+Il ne connaît aucun format d'index : vous fournissez le modèle, il remplit les
+trous. La fonctionnalité est désactivée tant que `POST_INFO_TEMPLATE` n'est pas
+renseigné.
+
+Voir [Fiches de post](Post-Info-Files-fr) pour le guide pas à pas.
 
 Pour toutes les options CLI et d'automatisation, consultez [Ligne de commande](Command-Line-Usage-fr).
 

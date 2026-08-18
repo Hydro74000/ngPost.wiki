@@ -10,6 +10,7 @@
 - [ngPost.conf reference](NgPost-conf)
 - [Command line usage](Command-Line-Usage)
 - [History and resume](History-and-Resume)
+- [Post info files](Post-Info-Files)
 - [VPN support](VPN-Support)
 
 **Project**
@@ -27,6 +28,7 @@
 - [Référence ngPost.conf](NgPost-conf-fr)
 - [Ligne de commande](Command-Line-Usage-fr)
 - [Historique et reprise](History-and-Resume-fr)
+- [Fiches de post](Post-Info-Files-fr)
 - [Support VPN](VPN-Support-fr)
 
 **Projet**

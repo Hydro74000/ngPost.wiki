@@ -31,7 +31,7 @@ The legacy `POST_HISTORY` CSV was useful for a simple log, but it could not trac
 
 ## GUI workflow
 
-Use the **History** tab to browse posts, filter results, inspect details, regenerate NZBs, copy or purge stored passwords, and manage resumable posts.
+Use the **History** tab to browse posts, filter results, inspect details, regenerate NZBs, export a post info file, copy or purge stored passwords, and manage resumable posts.
 
 The resume view shows whether a post is fully resumable, partially resumable or not resumable, with article counts so you can decide what to do before sending anything again.
 
@@ -41,12 +41,15 @@ The resume view shows whether a post is fully resumable, partially resumable or 
 ngPost --history
 ngPost --history_show 42
 ngPost --regenerate_nzb 42 -o output.nzb
+ngPost --export_post_info 42 --post_info_template my_sheet.txt -o sheet.txt
 ngPost --resume_list
 ngPost --resume_check 42
 ngPost --resume_post 42
 ```
 
 Add `--json` to list/check commands when you need machine-readable output.
+
+*Export info file…* (button or right click in the History tab, `--export_post_info` on the command line) writes the record sheet of a past post from a model you provide. Posts made before that feature existed have no par2 percentage, no source name and no metadata recorded: those lines come out empty, and ngPost says so. See [Post info files](Post-Info-Files).
 
 ## Importing legacy CSV history
 

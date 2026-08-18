@@ -70,6 +70,18 @@ See [History and resume](History-and-Resume) for the full workflow.
 | `POST_DB` | Structured SQLite history database path. |
 | `RAR_PATH`, `PAR2_PATH` | External tool paths when bundled tools are not used. |
 | `VPN_AUTO_CONNECT` | Automatically start/stop the configured VPN profile when needed. |
+| `POST_INFO_TEMPLATE` | Model used to write a post info file after each post. |
+
+## Post info files
+
+ngPost can write a small text file next to each NZB, describing the post: name,
+size, archive name, plus your own title, portal link or category. Some Usenet
+indexes ask for such a file.
+
+It knows no index format: you provide the model, it fills in the blanks. The
+feature is off until `POST_INFO_TEMPLATE` is set.
+
+See [Post info files](Post-Info-Files) for the step by step guide.
 
 For every CLI switch and automation option, see [Command line usage](Command-Line-Usage).
 

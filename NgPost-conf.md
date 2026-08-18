@@ -181,14 +181,60 @@ If several `NZB_POST_CMD` lines are present, ngPost runs all of them after each 
 | Placeholder | Meaning |
 |-------------|---------|
 | `__nzbPath__` | Full path of the written NZB file. |
+| `__nzbDir__` | Folder holding the NZB file. |
 | `__nzbName__` | NZB name without extension, based on the original source name. |
+| `__nzbFileName__` | NZB name with its `.nzb` extension. |
+| `__originalPath__` | Folder of the posted files. |
+| `__sourcePath__` | First file or folder you asked to post. |
+| `__originalName__` | Name of that file or folder. |
 | `__rarName__` | Archive name, especially useful when obfuscating. |
 | `__rarPass__` | Archive password. |
-| `__sizeInByte__` | Post size before yEnc encoding. |
+| `__postSize__` | Bytes of the archive and its parity, before yEnc encoding. A `.nfo` copied next to the rar volumes is not counted. |
+| `__postSizeHuman__` | The same size, human readable. |
+| `__sizeInByte__` | Legacy post size, kept unchanged for existing scripts. |
+| `__par2Pct__` | par2 redundancy percentage, **empty when par2 is disabled**. |
+| `__nzbPoster__` | Poster declared in the NZB. Under article obfuscation the real `From:` of each article is random and differs from this one. |
 | `__groups__` | Comma-separated group list. |
 | `__nbFiles__` | Number of files in the post. |
 | `__nbArticles__` | Number of articles. |
+| `__nbArticlesPosted__` | Number of articles successfully posted. |
 | `__nbArticlesFailed__` | Number of articles that failed to post. |
+| `__avgSpeed__` | Average upload speed. |
+| `__durationSec__` | Upload duration in seconds. |
+| `__status__` | `success`, `partial` or `failed`. |
+| `__postId__` | Id in the history database, `0` without history. |
+| `__appVersion__` | ngPost version that made the post. |
+| `__postInfoPath__` | Path of the generated post info file. |
+| `__jsonPath__` | Path of the temporary json file holding the whole post description. |
+| `__date__`, `__date:dd/MM/yyyy__` | Date of the post, local time, in your own format. |
+| `__dateStart__`, `__dateStart:HH:mm__` | When the transfer started. |
+| `__meta:<name>__` | One of your own pieces of information (`--meta` / `--post_meta`). |
+
+### Environment variables
+
+Every placeholder above is also passed as an environment variable, named
+`NGPOST_` plus the placeholder in capitals: `NGPOST_NZB_PATH`,
+`NGPOST_POST_SIZE`, `NGPOST_ORIGINAL_NAME`, `NGPOST_POST_INFO_PATH`... A script
+can therefore be declared with no argument at all and read what it needs.
+
+Your own metadata are not passed that way — normalizing arbitrary names into
+variable names collides and mangles unicode. They are in the json file pointed
+at by `NGPOST_JSON`, which is removed once the commands are done.
+
+The archive password is **not** in the environment nor in the json unless
+`POST_CMD_EXPOSE_PASSWORD = true`. `__rarPass__` as an argument always works.
+
+### How the commands run
+
+- One after the other, in the order they appear, and after the NZB upload if
+  `NZB_UPLOAD_URL` is set.
+- ngPost **waits for them before quitting or shutting the machine down**.
+- A command that fails, crashes or cannot start is reported with its exit code
+  and its error output; it does not change the exit code of ngPost unless
+  `POST_CMD_FAIL_IS_ERROR = true`.
+- `POST_CMD_TIMEOUT` (seconds, `0` = no limit) kills a command that hangs.
+- The command is split into arguments *before* the placeholders are replaced,
+  so a value holding spaces or quotes stays one single argument.
 
 Example:
 
@@ -205,6 +251,24 @@ NZB_POST_CMD = ~/scripts/notify-post.sh "__nzbName__" "__groups__" "__rarName__"
 ```
 
 In this example, both commands run after every post. The first command archives the generated NZB file; the second calls a script with the post name, groups, archive name and password.
+
+## Post info files
+
+After each post ngPost can write a small text file describing it, from a model
+you provide. This is what an index asking for a "record sheet" needs.
+
+| Key | Example | Purpose |
+|-----|---------|---------|
+| `POST_INFO_TEMPLATE` | `my_sheet.txt` | Model to fill in. Empty (default) disables the feature. A relative path is resolved from the folder of this configuration file. |
+| `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | Where to write it. Placeholders work here too. |
+| `POST_INFO_ONLY_ON_SUCCESS` | `true` | Default. No sheet for a failed or partial post. |
+| `POST_CMD_TIMEOUT` | `300` | Seconds before a stuck post command is killed (`0` = no limit). |
+| `NZB_UPLOAD_TIMEOUT` | `300` | Same for the NZB upload, which would otherwise block the exit. |
+| `POST_CMD_FAIL_IS_ERROR` | `false` | Default. Set to `true` to get a non zero exit code when a post command fails. |
+| `POST_CMD_EXPOSE_PASSWORD` | `false` | Default. Set to `true` to put the archive password in the environment and json of post commands. |
+
+The full beginner guide, with every variable and a worked example, is on
+[Post info files](Post-Info-Files).
 
 ## Complete examples
 

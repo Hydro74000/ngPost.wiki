@@ -181,14 +181,64 @@ Si plusieurs lignes `NZB_POST_CMD` sont présentes, ngPost les exécute toutes a
 | Placeholder | Signification |
 |-------------|---------------|
 | `__nzbPath__` | Chemin complet du NZB écrit. |
+| `__nzbDir__` | Dossier contenant le NZB. |
 | `__nzbName__` | Nom du NZB sans extension, basé sur le nom source original. |
+| `__nzbFileName__` | Nom du NZB avec son extension `.nzb`. |
+| `__originalPath__` | Dossier des fichiers postés. |
+| `__sourcePath__` | Premier fichier ou dossier que vous avez demandé à poster. |
+| `__originalName__` | Nom de ce fichier ou dossier. |
 | `__rarName__` | Nom de l'archive, utile notamment en cas d'obfuscation. |
 | `__rarPass__` | Mot de passe d'archive. |
-| `__sizeInByte__` | Taille du post avant encodage yEnc. |
+| `__postSize__` | Octets de l'archive et de sa parité, avant encodage yEnc. Un `.nfo` copié à côté des volumes rar n'est pas compté. |
+| `__postSizeHuman__` | La même taille, lisible. |
+| `__sizeInByte__` | Taille historique du post, inchangée pour les scripts existants. |
+| `__par2Pct__` | Pourcentage de redondance par2, **vide quand par2 est désactivé**. |
+| `__nzbPoster__` | Posteur déclaré dans le NZB. Avec l'obfuscation des articles, le `From:` réel de chaque article est aléatoire et différent. |
 | `__groups__` | Liste des groupes séparés par des virgules. |
 | `__nbFiles__` | Nombre de fichiers dans le post. |
 | `__nbArticles__` | Nombre d'articles. |
+| `__nbArticlesPosted__` | Nombre d'articles postés avec succès. |
 | `__nbArticlesFailed__` | Nombre d'articles dont le post a échoué. |
+| `__avgSpeed__` | Vitesse moyenne d'envoi. |
+| `__durationSec__` | Durée de l'envoi en secondes. |
+| `__status__` | `success`, `partial` ou `failed`. |
+| `__postId__` | Identifiant dans la base d'historique, `0` sans historique. |
+| `__appVersion__` | Version de ngPost qui a fait le post. |
+| `__postInfoPath__` | Chemin de la fiche de post générée. |
+| `__jsonPath__` | Chemin du fichier json temporaire décrivant tout le post. |
+| `__date__`, `__date:dd/MM/yyyy__` | Date du post, heure locale, à votre format. |
+| `__dateStart__`, `__dateStart:HH:mm__` | Début du transfert. |
+| `__meta:<nom>__` | Une de vos propres informations (`--meta` / `--post_meta`). |
+
+### Variables d'environnement
+
+Chaque placeholder ci-dessus est aussi transmis en variable d'environnement,
+nommée `NGPOST_` suivi du placeholder en majuscules : `NGPOST_NZB_PATH`,
+`NGPOST_POST_SIZE`, `NGPOST_ORIGINAL_NAME`, `NGPOST_POST_INFO_PATH`... Un
+script peut donc être déclaré sans le moindre argument et lire ce dont il a
+besoin.
+
+Vos propres métadonnées ne passent pas par là — normaliser des noms
+quelconques en noms de variables provoque des collisions et casse l'Unicode.
+Elles sont dans le fichier json désigné par `NGPOST_JSON`, supprimé une fois
+les commandes terminées.
+
+Le mot de passe de l'archive n'est **pas** dans l'environnement ni dans le json,
+sauf si `POST_CMD_EXPOSE_PASSWORD = true`. `__rarPass__` en argument fonctionne
+toujours.
+
+### Comment les commandes s'exécutent
+
+- L'une après l'autre, dans l'ordre d'apparition, et après l'envoi du NZB si
+  `NZB_UPLOAD_URL` est renseigné.
+- ngPost **les attend avant de se terminer ou d'éteindre la machine**.
+- Une commande qui échoue, plante ou ne démarre pas est signalée avec son code
+  de retour et sa sortie d'erreur ; elle ne change pas le code de retour de
+  ngPost, sauf si `POST_CMD_FAIL_IS_ERROR = true`.
+- `POST_CMD_TIMEOUT` (secondes, `0` = sans limite) tue une commande bloquée.
+- La commande est découpée en arguments *avant* le remplacement des
+  placeholders : une valeur contenant espaces ou guillemets reste un seul
+  argument.
 
 Exemple :
 
@@ -205,6 +255,25 @@ NZB_POST_CMD = ~/scripts/notify-post.sh "__nzbName__" "__groups__" "__rarName__"
 ```
 
 Dans cet exemple, les deux commandes sont lancées après chaque post. La première archive le fichier NZB généré ; la seconde appelle un script avec le nom du post, les groupes, le nom d'archive et le mot de passe.
+
+## Fiches de post
+
+Après chaque post, ngPost peut écrire un petit fichier texte le décrivant, à
+partir d'un modèle que vous fournissez. C'est ce que réclame un index qui
+demande une « fiche ».
+
+| Clé | Exemple | Rôle |
+|-----|---------|------|
+| `POST_INFO_TEMPLATE` | `ma_fiche.txt` | Modèle à remplir. Vide (défaut) = fonctionnalité désactivée. Un chemin relatif est résolu depuis le dossier de ce fichier de configuration. |
+| `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | Où l'écrire. Les placeholders fonctionnent aussi ici. |
+| `POST_INFO_ONLY_ON_SUCCESS` | `true` | Défaut. Pas de fiche pour un post échoué ou partiel. |
+| `POST_CMD_TIMEOUT` | `300` | Secondes avant de tuer une commande bloquée (`0` = sans limite). |
+| `NZB_UPLOAD_TIMEOUT` | `300` | Idem pour l'envoi du NZB, qui bloquerait sinon la sortie. |
+| `POST_CMD_FAIL_IS_ERROR` | `false` | Défaut. `true` pour obtenir un code de retour non nul quand une commande échoue. |
+| `POST_CMD_EXPOSE_PASSWORD` | `false` | Défaut. `true` pour mettre le mot de passe d'archive dans l'environnement et le json des commandes. |
+
+Le guide complet pour débuter, avec toutes les variables et un exemple de bout
+en bout, est sur [Fiches de post](Post-Info-Files-fr).
 
 ## Exemples complets
 
