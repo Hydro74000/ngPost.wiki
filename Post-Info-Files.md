@@ -67,7 +67,7 @@ POST_INFO_OUTPUT = __nzbDir__/__nzbName__.info.txt
 
 ```ini
 date =2026-08-18
-name =Movie.2026.1080p.mkv
+name =Backup-Photos-2026.tar
 size =2505484398
 archive =876EFID5Y22SH1CO5C7C
 groups =alt.binaries.test
@@ -136,13 +136,13 @@ about it in the log, so a typo is visible rather than silent.
 
 | Variable | Example | Meaning |
 |---|---|---|
-| `__originalName__` | `Movie.2026.mkv` | the name of what you asked to post |
-| `__sourcePath__` | `/data/in/Movie.2026.mkv` | its full path |
-| `__originalPath__` | `/data/in` | folder of the posted files (kept for old scripts) |
-| `__nzbPath__` | `/data/nzb/Movie.nzb` | the nzb file |
+| `__originalName__` | `Backup-Photos-2026.tar` | the name of what you asked to post |
+| `__sourcePath__` | `/data/backup/Backup-Photos-2026.tar` | its full path |
+| `__originalPath__` | `/data/backup` | folder of the posted files (kept for old scripts) |
+| `__nzbPath__` | `/data/nzb/Backup-Photos-2026.nzb` | the nzb file |
 | `__nzbDir__` | `/data/nzb` | the folder holding it |
-| `__nzbName__` | `Movie` | its name, without `.nzb` |
-| `__nzbFileName__` | `Movie.nzb` | its name, with `.nzb` |
+| `__nzbName__` | `Backup-Photos-2026` | its name, without `.nzb` |
+| `__nzbFileName__` | `Backup-Photos-2026.nzb` | its name, with `.nzb` |
 | `__rarName__` | `876EFID5Y22SH1CO5C7C` | the archive name — **the one to search for on Usenet** |
 
 ### Sizes
@@ -201,7 +201,9 @@ and add your lines. The name on the left is what you write between
 **On the command line**:
 
 ```bash
-ngPost -i movie.mkv --post_meta "title=The Criminals" --post_meta "category=Film"
+ngPost -i Rando-Mercantour-2026.mkv \\
+       --post_meta "title=Mercantour hike, 2026" \\
+       --post_meta "category=My own footage"
 ```
 
 Each line has an **NZB** box, unticked by default:
@@ -264,28 +266,28 @@ genre =__meta:genre__
 
 | Name | Value | NZB |
 |---|---|---|
-| `portail1` | `https://www.allocine.fr/film/fichefilm_gen_cfilm=326598.html` | ☐ |
-| `titre` | `The Criminals - "Fuze" (2026)` | ☐ |
-| `categorie` | `Film` | ☐ |
-| `qualite` | `HD 1080p` | ☐ |
-| `genre` | `Thriller` | ☐ |
+| `portail1` | `https://example.org/my-albums/mercantour-2026` | ☐ |
+| `titre` | `Mercantour hike, 2026` | ☐ |
+| `categorie` | `My own footage` | ☐ |
+| `qualite` | `1080p` | ☐ |
+| `genre` | `Nature` | ☐ |
 
 **What you get**, next to your nzb:
 
 ```ini
 date =15/08/2026
-nom du post =Fuze.2026.MULTi.VFQ.1080p.WEB-DL.H265-Slay3R.mkv
+nom du post =Rando-Mercantour-2026.mkv
 taille post =2505484398
 mot de passe =nHkPz2wQr
 nom a rechercher =876EFID5Y22SH1CO5C7C
 posteur =h0wsef7@8xw81s.r7
-groupe =alt.binaries.cores,alt.binaries.mom
+groupe =alt.binaries.test
 pourcent =8
-portail1 =https://www.allocine.fr/film/fichefilm_gen_cfilm=326598.html
-titre =The Criminals - "Fuze" (2026)
-categorie =Film
-qualite =HD 1080p
-genre =Thriller
+portail1 =https://example.org/my-albums/mercantour-2026
+titre =Mercantour hike, 2026
+categorie =My own footage
+qualite =1080p
+genre =Nature
 ```
 
 That model is in `templates/post_info_baselien.txt` in the ngPost sources.
