@@ -326,10 +326,12 @@ NZB_POST_CMD = /home/moi/scripts/envoi_index.sh
 
 ```bash
 #!/bin/bash
-# toutes les variables de cette page sont là, en MAJUSCULES, préfixées NGPOST_
+# toutes les variables fixes de cette page sont là, en MAJUSCULES, préfixées NGPOST_
 echo "posté : $NGPOST_ORIGINAL_NAME ($NGPOST_POST_SIZE octets)"
 echo "nzb :   $NGPOST_NZB_PATH"
 echo "fiche : $NGPOST_POST_INFO_PATH"
+# la date arrive en NGPOST_DATE / NGPOST_DATE_START (ISO) et NGPOST_DATE_EPOCH
+echo "date :  $NGPOST_DATE"
 
 # vos informations sont dans un fichier json, clés intactes
 python3 -c "import json,os; print(json.load(open(os.environ['NGPOST_JSON']))['meta'])"
@@ -363,6 +365,7 @@ Bon à savoir :
 | `cannot write ...` | le dossier de destination n'existe pas ou ne vous appartient pas. `Program Files` est le grand classique |
 | `refusing to overwrite ...` | la destination est votre nzb, votre modèle, ou un de vos fichiers source. Changez `POST_INFO_OUTPUT` |
 | une `__variable__` est restée telle quelle | faute de frappe dans le nom. Le journal liste celles qu'il n'a pas reconnues. Attention, la casse compte |
+| un `%1` de mon texte est devenu un chemin | `%1` est l'alias historique du chemin du nzb, dans `NZB_POST_CMD` uniquement. Dans un modèle il est laissé tel quel, vérifiez que vous ne regardez pas une post-commande |
 | une ligne est vide | normal pour un `__meta:...__` non renseigné, et pour `__par2Pct__` quand par2 est désactivé |
 | les accents sont bizarres | le fichier est écrit en UTF-8. Dites-le à votre éditeur, ou à votre importateur |
 | où est le journal ? | l'interface l'affiche dans le panneau du bas ; en ligne de commande il est sur la sortie, et `LOG_IN_FILE = true` l'écrit dans un fichier |

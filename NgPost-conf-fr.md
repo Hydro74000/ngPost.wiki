@@ -212,11 +212,15 @@ Si plusieurs lignes `NZB_POST_CMD` sont présentes, ngPost les exécute toutes a
 
 ### Variables d'environnement
 
-Chaque placeholder ci-dessus est aussi transmis en variable d'environnement,
-nommée `NGPOST_` suivi du placeholder en majuscules : `NGPOST_NZB_PATH`,
-`NGPOST_POST_SIZE`, `NGPOST_ORIGINAL_NAME`, `NGPOST_POST_INFO_PATH`... Un
-script peut donc être déclaré sans le moindre argument et lire ce dont il a
-besoin.
+Chaque placeholder fixe ci-dessus est aussi transmis en variable
+d'environnement, nommée `NGPOST_` suivi du placeholder en majuscules :
+`NGPOST_NZB_PATH`, `NGPOST_POST_SIZE`, `NGPOST_ORIGINAL_NAME`,
+`NGPOST_POST_INFO_PATH`... Un script peut donc être déclaré sans le moindre
+argument et lire ce dont il a besoin.
+
+La date, qui prend un format dans un gabarit, arrive en `NGPOST_DATE` et
+`NGPOST_DATE_START` (ISO 8601, heure locale), plus `NGPOST_DATE_EPOCH` pour les
+calculs.
 
 Vos propres métadonnées ne passent pas par là — normaliser des noms
 quelconques en noms de variables provoque des collisions et casse l'Unicode.

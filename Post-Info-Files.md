@@ -318,10 +318,12 @@ NZB_POST_CMD = /home/me/scripts/send_to_index.sh
 
 ```bash
 #!/bin/bash
-# every variable of the page is here, in CAPITALS, prefixed with NGPOST_
+# every fixed variable of the page is here, in CAPITALS, prefixed with NGPOST_
 echo "posted: $NGPOST_ORIGINAL_NAME ($NGPOST_POST_SIZE bytes)"
 echo "nzb:    $NGPOST_NZB_PATH"
 echo "sheet:  $NGPOST_POST_INFO_PATH"
+# the date comes as NGPOST_DATE / NGPOST_DATE_START (ISO) and NGPOST_DATE_EPOCH
+echo "date:   $NGPOST_DATE"
 
 # your own information is in a json file, keys untouched
 python3 -c "import json,os; print(json.load(open(os.environ['NGPOST_JSON']))['meta'])"
@@ -355,6 +357,7 @@ Good to know:
 | `cannot write ...` | the destination folder does not exist or is not yours to write in. `Program Files` is a classic |
 | `refusing to overwrite ...` | the destination is your nzb, your model, or one of your source files. Change `POST_INFO_OUTPUT` |
 | a `__variable__` stayed as is | typo in the name. The log lists the ones it did not recognise. Beware, it is case sensitive |
+| a `%1` in my text became a path | `%1` is the historical alias of the nzb path in `NZB_POST_CMD` only. In a model it is left alone, but check you are not looking at a post command |
 | a line is empty | normal for a `__meta:...__` you did not fill in, and for `__par2Pct__` when par2 is off |
 | accents look wrong | the file is written in UTF-8. Tell your editor, or your importer, to read it as UTF-8 |
 | where is the log? | the interface shows it in the bottom panel; in command line it is on the output, and `LOG_IN_FILE = true` writes it to a file |

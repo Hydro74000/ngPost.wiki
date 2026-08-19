@@ -212,10 +212,14 @@ If several `NZB_POST_CMD` lines are present, ngPost runs all of them after each 
 
 ### Environment variables
 
-Every placeholder above is also passed as an environment variable, named
+Every fixed placeholder above is also passed as an environment variable, named
 `NGPOST_` plus the placeholder in capitals: `NGPOST_NZB_PATH`,
 `NGPOST_POST_SIZE`, `NGPOST_ORIGINAL_NAME`, `NGPOST_POST_INFO_PATH`... A script
 can therefore be declared with no argument at all and read what it needs.
+
+The date, which takes a format in a template, comes as `NGPOST_DATE` and
+`NGPOST_DATE_START` (ISO 8601, local time) plus `NGPOST_DATE_EPOCH` for
+arithmetic.
 
 Your own metadata are not passed that way — normalizing arbitrary names into
 variable names collides and mangles unicode. They are in the json file pointed
