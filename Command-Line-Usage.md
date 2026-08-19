@@ -213,6 +213,25 @@ ngPost --history_import_csv /path/to/POST_HISTORY.csv
 
 The original CSV file is preserved; ngPost also imports it automatically on first launch.
 
+## Driving post automation without a configuration file
+
+Everything the configuration file can say about post info files, post commands and the nzb upload is also a command line option, so ngPost can be driven from a script or a container with no `ngPost.conf` at all. What is given on the command line always wins over the configuration file.
+
+| Option | What it does |
+|---|---|
+| `--post_info_template <file>` | model used to write the post info file |
+| `--post_info_output <pattern>` | where to write it, variables allowed |
+| `--post_info_only_on_success` / `--no_post_info_only_on_success` | write the sheet only for a fully successful post (the default), or always |
+| `--nzb_post_cmd <command>` | command to run after each post, repeatable. It **replaces** the `NZB_POST_CMD` lines of the configuration file rather than adding to them |
+| `--post_cmd_timeout <seconds>` | kill a stuck post command (`0`: no limit) |
+| `--post_cmd_fail_is_error` / `--no_post_cmd_fail_is_error` | a failed post command makes ngPost exit non zero, or is only reported (the default) |
+| `--post_cmd_expose_password` / `--no_post_cmd_expose_password` | put the archive password in the environment and json given to post commands, or keep it out (the default) |
+| `--nzb_upload_url <url>` | upload the nzb (ftp, http or https only) |
+| `--nzb_upload_timeout <seconds>` | give up on a stuck upload (`0`: no limit) |
+| `--post_history <file>` | legacy csv history, one line appended per post |
+
+Each boolean comes as a pair so a value set in the configuration file can be turned around for a single run, the same way `--vpn` and `--no_vpn` work.
+
 ## Configuration path and legacy migration
 
 Since **v5.4.0**, the default configuration file moved from the old legacy location to a per-user application configuration directory:

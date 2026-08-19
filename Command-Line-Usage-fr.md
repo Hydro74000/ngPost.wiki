@@ -210,6 +210,25 @@ ngPost --history_import_csv /path/to/POST_HISTORY.csv
 
 Le fichier CSV original est conserve ; ngPost l'importe aussi automatiquement au premier lancement.
 
+## Piloter l'automatisation des posts sans fichier de configuration
+
+Tout ce que le fichier de configuration peut dire des fiches de post, des post-commandes et de l'envoi du nzb existe aussi en option de ligne de commande : ngPost se pilote donc depuis un script ou un conteneur sans aucun `ngPost.conf`. Ce qui est donné en ligne de commande l'emporte toujours sur le fichier de configuration.
+
+| Option | Rôle |
+|---|---|
+| `--post_info_template <fichier>` | modèle utilisé pour écrire la fiche |
+| `--post_info_output <motif>` | où l'écrire, variables autorisées |
+| `--post_info_only_on_success` / `--no_post_info_only_on_success` | n'écrire la fiche que pour un post entièrement réussi (défaut), ou toujours |
+| `--nzb_post_cmd <commande>` | commande à lancer après chaque post, répétable. Elle **remplace** les lignes `NZB_POST_CMD` du fichier de configuration au lieu de s'y ajouter |
+| `--post_cmd_timeout <secondes>` | tuer une post-commande bloquée (`0` : sans limite) |
+| `--post_cmd_fail_is_error` / `--no_post_cmd_fail_is_error` | une post-commande en échec fait sortir ngPost en erreur, ou est seulement signalée (défaut) |
+| `--post_cmd_expose_password` / `--no_post_cmd_expose_password` | mettre le mot de passe d'archive dans l'environnement et le json des post-commandes, ou l'en tenir à l'écart (défaut) |
+| `--nzb_upload_url <url>` | envoyer le nzb (ftp, http ou https uniquement) |
+| `--nzb_upload_timeout <secondes>` | abandonner un envoi bloqué (`0` : sans limite) |
+| `--post_history <fichier>` | historique csv historique, une ligne ajoutée par post |
+
+Chaque booléen vient par paire, afin qu'une valeur posée dans le fichier de configuration puisse être inversée le temps d'une exécution, comme le font déjà `--vpn` et `--no_vpn`.
+
 ## Chemin de configuration et migration de l'ancien fichier
 
 Depuis la **v5.4.0**, le fichier de configuration par defaut a ete deplace de l'ancien emplacement vers un dossier de configuration utilisateur dedie a l'application :

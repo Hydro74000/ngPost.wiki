@@ -122,6 +122,11 @@ POST_INFO_OUTPUT = /home/me/sheets/__meta:category__/__nzbName__.txt
 `POST_INFO_ONLY_ON_SUCCESS` is on by default because an index importing these
 files automatically has no use for a sheet describing a broken post.
 
+All three, and every post command setting, also exist as command line options
+(`--post_info_template`, `--post_info_output`, `--no_post_info_only_on_success`,
+…), so ngPost can be driven without any configuration file. See
+[Command line usage](Command-Line-Usage).
+
 ## All the variables
 
 Anything not recognised is left untouched in the file, and ngPost tells you

@@ -126,6 +126,11 @@ POST_INFO_OUTPUT = /home/moi/fiches/__meta:categorie__/__nzbName__.txt
 `POST_INFO_ONLY_ON_SUCCESS` est actif par défaut parce qu'un index qui importe
 ces fichiers automatiquement n'a que faire d'une fiche décrivant un post cassé.
 
+Ces trois réglages, et tous ceux des post-commandes, existent aussi en options
+de ligne de commande (`--post_info_template`, `--post_info_output`,
+`--no_post_info_only_on_success`…) : ngPost se pilote donc sans aucun fichier de
+configuration. Voir [Ligne de commande](Command-Line-Usage-fr).
+
 ## Toutes les variables
 
 Ce qui n'est pas reconnu est laissé tel quel dans le fichier, et ngPost vous le
