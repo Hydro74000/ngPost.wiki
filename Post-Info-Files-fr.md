@@ -192,6 +192,8 @@ Le format entre `:` et `__` est un [format de date Qt](https://doc.qt.io/qt-6/qd
 | `__nzbPoster__` | le posteur écrit dans le nzb. Avec l'obfuscation des articles, le `From:` réel de chaque article est aléatoire et différent : cette variable est le posteur déclaré, pas ceux-là |
 | `__rarPass__` | le mot de passe de l'archive. Voir [plus bas](#le-mot-de-passe-dans-une-fiche) |
 | `__meta:<nom>__` | une de vos propres informations, voir la section suivante |
+| `__postInfoPath__` | chemin de la fiche elle-même. Vide dans la fiche (elle n'existe pas encore), renseigné pour les post-commandes qui suivent |
+| `__jsonPath__` | fichier json temporaire décrivant tout le post, **post-commandes uniquement**, vide dans une fiche |
 
 ## Vos informations, et qui les voit
 

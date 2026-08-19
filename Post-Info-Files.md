@@ -187,6 +187,8 @@ The format between `:` and `__` is a [Qt date format](https://doc.qt.io/qt-6/qda
 | `__nzbPoster__` | the poster written in the nzb. Under article obfuscation the real `From:` of each article is random and different: this variable is the declared one, not those |
 | `__rarPass__` | the archive password. See [below](#the-password-in-a-record-sheet) |
 | `__meta:<name>__` | one of your own pieces of information, see the next section |
+| `__postInfoPath__` | path of the post info file itself. Empty inside the sheet (it does not exist yet), filled in for the post commands that run right after |
+| `__jsonPath__` | temporary json file describing the whole post, **post commands only**, empty in a sheet |
 
 ## Your own information, and who sees it
 
