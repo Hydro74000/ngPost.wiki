@@ -93,6 +93,10 @@ That is the whole idea. The rest of this page is detail.
 Anywhere. What matters is only that ngPost can **read** the model and **write**
 the sheet.
 
+> **If the model is not in the same folder as your `ngPost.conf`, write its
+> full path.** A bare file name in the configuration means "next to the
+> configuration file", and nowhere else: ngPost will not go looking for it.
+
 - An **absolute path** is used as is: `/home/me/models/my_sheet.txt`,
   `C:\Users\me\models\my_sheet.txt`.
 - A **relative path** written in `ngPost.conf` is understood from the folder of

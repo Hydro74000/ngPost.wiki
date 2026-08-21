@@ -274,7 +274,7 @@ demande une « fiche ».
 
 | Clé | Exemple | Rôle |
 |-----|---------|------|
-| `POST_INFO_TEMPLATE` | `ma_fiche.txt` | Modèle à remplir. Vide (défaut) = fonctionnalité désactivée. Un chemin relatif est résolu depuis le dossier de ce fichier de configuration. Une ligne du modèle commençant par `#` est un commentaire et n'est pas écrite dans la fiche. |
+| `POST_INFO_TEMPLATE` | `ma_fiche.txt` | Modèle à remplir. Vide (défaut) = fonctionnalité désactivée. Le modèle peut être n'importe où ; un chemin relatif est résolu depuis le dossier de ce fichier de configuration, donnez donc le **chemin complet** s'il est ailleurs. Une ligne du modèle commençant par `#` est un commentaire et n'est pas écrite dans la fiche. |
 | `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | Où l'écrire. Les placeholders fonctionnent aussi ici. |
 | `POST_INFO_ONLY_ON_SUCCESS` | `true` | Défaut. Pas de fiche pour un post échoué ou partiel. |
 | `POST_CMD_TIMEOUT` | `300` | Secondes avant de tuer une commande bloquée (`0` = sans limite). |

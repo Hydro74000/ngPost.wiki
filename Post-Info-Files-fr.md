@@ -95,6 +95,11 @@ Voilà toute l'idée. Le reste de cette page n'est que du détail.
 N'importe où. La seule chose qui compte est que ngPost puisse **lire** le
 modèle et **écrire** la fiche.
 
+> **Si le modèle n'est pas dans le même dossier que votre `ngPost.conf`,
+> écrivez son chemin complet.** Un simple nom de fichier dans la configuration
+> veut dire « à côté du fichier de configuration », et nulle part ailleurs :
+> ngPost n'ira pas le chercher.
+
 - Un **chemin absolu** est utilisé tel quel : `/home/moi/modeles/ma_fiche.txt`,
   `C:\Users\moi\modeles\ma_fiche.txt`.
 - Un **chemin relatif** écrit dans `ngPost.conf` est compris depuis le dossier

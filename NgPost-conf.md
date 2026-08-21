@@ -269,7 +269,7 @@ you provide. This is what an index asking for a "record sheet" needs.
 
 | Key | Example | Purpose |
 |-----|---------|---------|
-| `POST_INFO_TEMPLATE` | `my_sheet.txt` | Model to fill in. Empty (default) disables the feature. A relative path is resolved from the folder of this configuration file. A line of the model starting with `#` is a comment and is not written to the sheet. |
+| `POST_INFO_TEMPLATE` | `my_sheet.txt` | Model to fill in. Empty (default) disables the feature. The model may live anywhere; a relative path is resolved from the folder of this configuration file, so give the **full path** when it lives elsewhere. A line of the model starting with `#` is a comment and is not written to the sheet. |
 | `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | Where to write it. Placeholders work here too. |
 | `POST_INFO_ONLY_ON_SUCCESS` | `true` | Default. No sheet for a failed or partial post. |
 | `POST_CMD_TIMEOUT` | `300` | Seconds before a stuck post command is killed (`0` = no limit). |
