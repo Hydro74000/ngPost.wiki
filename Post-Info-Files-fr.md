@@ -110,7 +110,7 @@ copier, mais ce dossier n'a rien de spécial : ce ne sont que des exemples.
 | Clé | Exemple | Ce que ça fait |
 |---|---|---|
 | `POST_INFO_TEMPLATE` | `ma_fiche.txt` | votre modèle. Vide (par défaut) = fonctionnalité désactivée |
-| `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | où écrire la fiche. Les variables fonctionnent aussi ici |
+| `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | où écrire la fiche. Les variables fonctionnent aussi ici, et un chemin relatif est compris depuis le dossier de votre fichier de configuration |
 | `POST_INFO_ONLY_ON_SUCCESS` | `true` (défaut) | pas de fiche pour un post échoué ou incomplet |
 
 `POST_INFO_OUTPUT` accepte les mêmes variables que le modèle lui-même, ce qui

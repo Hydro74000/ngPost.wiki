@@ -105,7 +105,7 @@ copy, but there is nothing special about that folder: it is just examples.
 | Key | Example | What it does |
 |---|---|---|
 | `POST_INFO_TEMPLATE` | `my_sheet.txt` | your model. Empty (the default) means the feature is off |
-| `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | where to write the sheet. Variables work here too |
+| `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | where to write the sheet. Variables work here too, and a relative path is understood from the folder of your configuration file |
 | `POST_INFO_ONLY_ON_SUCCESS` | `true` (default) | no sheet for a post that failed or is incomplete |
 
 `POST_INFO_OUTPUT` accepts the same variables as the model itself, which is
