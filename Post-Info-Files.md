@@ -100,6 +100,27 @@ the sheet.
 The `templates/` folder of the ngPost sources holds ready made models you can
 copy, but there is nothing special about that folder: it is just examples.
 
+### Choosing the model in the interface
+
+*From version 5.4.3 on*, the *Post information…* dialog offers a list of models
+rather than a path to type:
+
+- the model from your configuration (`POST_INFO_TEMPLATE`) comes first, marked
+  **(default)**. Selecting it means "whatever the configuration says": change
+  the configuration later and this post follows;
+- **Choose a file…** opens a file browser. A model opened this way is added to
+  the list and stays there for the rest of your ngPost session, so the next
+  posts of the same evening find it in one click. Closing ngPost forgets it —
+  it is a convenience, not a setting;
+- the small **✕** next to the list removes the selected model from that list.
+  It does not delete the file, and it cannot remove the configured default;
+- **Use this model for my next posts too** writes the selected model into your
+  configuration as `POST_INFO_TEMPLATE`. It then becomes the default, for this
+  post and every one after it.
+
+Auto Post has the same pair of controls, with one difference: what you set
+there applies to **every post that run creates**, not to a single one.
+
 ## The three settings
 
 | Key | Example | What it does |
@@ -197,9 +218,11 @@ The format between `:` and `__` is a [Qt date format](https://doc.qt.io/qt-6/qda
 
 A title, a portal link, a category: ngPost cannot invent those, you type them.
 
-**In the interface**: in the posting tab, unfold *Post information (optional)*
-and add your lines. The name on the left is what you write between
-`__meta:` and `__` in your model.
+**In the interface**: in the posting tab, tick *Create a post info file*, then
+click *Post information…*. The dialog lets you pick the model and fill in your
+lines. The name on the left is what you write between `__meta:` and `__` in
+your model. Choosing a model and clicking *Read its fields* offers exactly the
+fields that model asks for, so you have nothing to guess.
 
 **On the command line**:
 
@@ -209,7 +232,8 @@ ngPost -i Rando-Mercantour-2026.mkv \\
        --post_meta "category=My own footage"
 ```
 
-Each line has an **NZB** box, unticked by default:
+Each line has an **Also in NZB** box, unticked by default. A field always goes
+into the post info file; the box only adds a second destination:
 
 | | Post info file | Inside the nzb |
 |---|---|---|
@@ -220,8 +244,9 @@ Each line has an **NZB** box, unticked by default:
 > portal link, a private note or a customer name has no business travelling
 > with it. That is why nothing is published unless you say so.
 >
-> On the command line, `--post_meta` is private and `-m/--meta` publishes in
-> the nzb.
+> On the command line the same rule applies: both write the field in the post
+> info file, and `-m/--meta` publishes it in the nzb on top of that.
+> `--post_meta` never does.
 
 A piece of information you did not fill in renders as empty. That is normal,
 not an error: a model is written once and used for every post.

@@ -105,6 +105,29 @@ modèle et **écrire** la fiche.
 Le dossier `templates/` des sources de ngPost contient des modèles prêts à
 copier, mais ce dossier n'a rien de spécial : ce ne sont que des exemples.
 
+### Choisir le modèle dans l'interface
+
+*À partir de la version 5.4.3*, la fenêtre *Informations du post…* propose une
+liste de modèles plutôt qu'un chemin à saisir :
+
+- le modèle de votre configuration (`POST_INFO_TEMPLATE`) arrive en premier,
+  marqué **(default)**. Le laisser sélectionné signifie « ce que dit la
+  configuration » : si vous changez la configuration plus tard, ce post suit ;
+- **Choisir un fichier…** ouvre un explorateur. Un modèle ouvert ainsi est
+  ajouté à la liste et y reste jusqu'à la fermeture de ngPost : les posts
+  suivants de la même soirée le retrouvent en un clic. Fermer ngPost l'oublie —
+  c'est un confort, pas un réglage ;
+- la petite **✕** à côté de la liste retire le modèle sélectionné de cette
+  liste. Elle ne supprime pas le fichier, et ne peut pas retirer le modèle par
+  défaut de la configuration ;
+- **Utiliser ce modèle pour mes prochains posts** écrit le modèle sélectionné
+  dans votre configuration, en `POST_INFO_TEMPLATE`. Il devient alors le
+  modèle par défaut, pour ce post et pour tous les suivants.
+
+Le Post Auto propose les deux mêmes contrôles, à une différence près : ce que
+vous y réglez vaut pour **tous les posts que ce lancement va créer**, et non
+pour un seul.
+
 ## Les trois réglages
 
 | Clé | Exemple | Ce que ça fait |
@@ -204,9 +227,12 @@ Le format entre `:` et `__` est un [format de date Qt](https://doc.qt.io/qt-6/qd
 Un titre, un lien vers un portail, une catégorie : ngPost ne peut pas les
 inventer, c'est vous qui les saisissez.
 
-**Dans l'interface** : dans l'onglet de post, dépliez *Informations du post
-(optionnel)* et ajoutez vos lignes. Le nom à gauche est ce que vous écrivez
-entre `__meta:` et `__` dans votre modèle.
+**Dans l'interface** : dans l'onglet de post, cochez *Créer une fiche de post*,
+puis cliquez sur *Informations du post…*. La fenêtre qui s'ouvre permet de
+choisir le modèle et de remplir vos lignes. Le nom à gauche est ce que vous
+écrivez entre `__meta:` et `__` dans votre modèle. Après avoir choisi un
+modèle, *Lire ses champs* propose exactement les champs que ce modèle réclame :
+vous n'avez rien à deviner.
 
 **En ligne de commande** :
 
@@ -216,7 +242,9 @@ ngPost -i Rando-Mercantour-2026.mkv \\
        --post_meta "categorie=Vidéo perso"
 ```
 
-Chaque ligne a une case **NZB**, décochée par défaut :
+Chaque ligne a une case **Aussi dans le NZB**, décochée par défaut. Un champ
+part toujours dans la fiche ; la case ne fait qu'ajouter une seconde
+destination :
 
 | | Fiche de post | Dans le nzb |
 |---|---|---|
@@ -227,8 +255,9 @@ Chaque ligne a une case **NZB**, décochée par défaut :
 > portail, une note privée ou un nom de client n'ont rien à y faire. C'est
 > pourquoi rien n'est publié sans que vous le disiez.
 >
-> En ligne de commande, `--post_meta` est privé et `-m/--meta` publie dans le
-> nzb.
+> En ligne de commande la règle est la même : les deux écrivent le champ dans
+> la fiche, et `-m/--meta` le publie en plus dans le nzb. `--post_meta` ne le
+> publie jamais.
 
 Une information que vous n'avez pas remplie donne une valeur vide. C'est
 normal, ce n'est pas une erreur : un modèle s'écrit une fois et sert à tous vos
