@@ -121,6 +121,25 @@ rather than a path to type:
 Auto Post has the same pair of controls, with one difference: what you set
 there applies to **every post that run creates**, not to a single one.
 
+### Reading the table
+
+The table is not a list of blanks: it is the **sheet the model produces**, line
+by line, in the model's own order.
+
+- lines named `__like_this__` are filled in by ngPost. They cannot be edited or
+  removed — only the model decides whether they are there. When the value is
+  already known while you prepare the post (the archive name, the groups, the
+  poster, the par2 percentage, the nzb name), it is shown; when it can only
+  exist once the post is over (the size, the counters, the status, the speed),
+  the line stays empty and says what it will hold. A password is never printed
+  on screen, only shown as present.
+- the other lines are **yours**: a name, a value, and the *Also in NZB* box.
+
+The **? What can I put in a model** button lists every variable ngPost knows,
+what each one holds, and whether it exists before or after the post. It is
+built from the same table the renderer uses, so it can never describe a
+variable ngPost does not actually support.
+
 ## The three settings
 
 | Key | Example | What it does |

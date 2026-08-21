@@ -128,6 +128,27 @@ Le Post Auto propose les deux mêmes contrôles, à une différence près : ce q
 vous y réglez vaut pour **tous les posts que ce lancement va créer**, et non
 pour un seul.
 
+### Lire le tableau
+
+Le tableau n'est pas une liste de cases à remplir : c'est **la fiche que le
+modèle produit**, ligne par ligne, dans l'ordre du modèle.
+
+- les lignes nommées `__comme_ceci__` sont remplies par ngPost. Elles ne
+  s'éditent pas et ne se suppriment pas : seul le modèle décide si elles sont
+  là. Quand la valeur est déjà connue au moment où vous préparez le post (le
+  nom de l'archive, les groupes, le posteur, le pourcentage par2, le nom du
+  nzb), elle est affichée ; quand elle ne peut exister qu'une fois le post
+  terminé (la taille, les compteurs, le statut, la vitesse), la ligne reste
+  vide et indique ce qu'elle contiendra. Un mot de passe n'est jamais affiché
+  en clair, seulement signalé comme présent.
+- les autres lignes sont **les vôtres** : un nom, une valeur, et la case
+  *Aussi dans le NZB*.
+
+Le bouton **? Que puis-je mettre dans un modèle** liste toutes les variables
+que ngPost connaît, ce que chacune contient, et si elle existe avant ou après
+le post. Il est construit à partir de la même table que le moteur de rendu :
+il ne peut donc pas décrire une variable que ngPost ne gère pas.
+
 ## Les trois réglages
 
 | Clé | Exemple | Ce que ça fait |
