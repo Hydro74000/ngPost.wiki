@@ -208,7 +208,7 @@ Si plusieurs lignes `NZB_POST_CMD` sont présentes, ngPost les exécute toutes a
 | `__jsonPath__` | Chemin du fichier json temporaire décrivant tout le post. |
 | `__date__`, `__date:dd/MM/yyyy__` | Date du post, heure locale, à votre format. |
 | `__dateStart__`, `__dateStart:HH:mm__` | Début du transfert. |
-| `__meta:<nom>__` | Une de vos propres informations (`--meta` / `--post_meta`). |
+| `__meta:<nom>__` | Un de vos propres champs (`--post_meta`, ou `--meta` pour le publier aussi dans le nzb). |
 
 ### Variables d'environnement
 
@@ -274,7 +274,7 @@ demande une « fiche ».
 
 | Clé | Exemple | Rôle |
 |-----|---------|------|
-| `POST_INFO_TEMPLATE` | `ma_fiche.txt` | Modèle à remplir. Vide (défaut) = fonctionnalité désactivée. Un chemin relatif est résolu depuis le dossier de ce fichier de configuration. |
+| `POST_INFO_TEMPLATE` | `ma_fiche.txt` | Modèle à remplir. Vide (défaut) = fonctionnalité désactivée. Un chemin relatif est résolu depuis le dossier de ce fichier de configuration. Une ligne du modèle commençant par `#` est un commentaire et n'est pas écrite dans la fiche. |
 | `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | Où l'écrire. Les placeholders fonctionnent aussi ici. |
 | `POST_INFO_ONLY_ON_SUCCESS` | `true` | Défaut. Pas de fiche pour un post échoué ou partiel. |
 | `POST_CMD_TIMEOUT` | `300` | Secondes avant de tuer une commande bloquée (`0` = sans limite). |

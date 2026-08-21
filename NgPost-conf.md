@@ -208,7 +208,7 @@ If several `NZB_POST_CMD` lines are present, ngPost runs all of them after each 
 | `__jsonPath__` | Path of the temporary json file holding the whole post description. |
 | `__date__`, `__date:dd/MM/yyyy__` | Date of the post, local time, in your own format. |
 | `__dateStart__`, `__dateStart:HH:mm__` | When the transfer started. |
-| `__meta:<name>__` | One of your own pieces of information (`--meta` / `--post_meta`). |
+| `__meta:<name>__` | One of your own fields (`--post_meta`, or `--meta` to publish it in the nzb too). |
 
 ### Environment variables
 
@@ -269,7 +269,7 @@ you provide. This is what an index asking for a "record sheet" needs.
 
 | Key | Example | Purpose |
 |-----|---------|---------|
-| `POST_INFO_TEMPLATE` | `my_sheet.txt` | Model to fill in. Empty (default) disables the feature. A relative path is resolved from the folder of this configuration file. |
+| `POST_INFO_TEMPLATE` | `my_sheet.txt` | Model to fill in. Empty (default) disables the feature. A relative path is resolved from the folder of this configuration file. A line of the model starting with `#` is a comment and is not written to the sheet. |
 | `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | Where to write it. Placeholders work here too. |
 | `POST_INFO_ONLY_ON_SUCCESS` | `true` | Default. No sheet for a failed or partial post. |
 | `POST_CMD_TIMEOUT` | `300` | Seconds before a stuck post command is killed (`0` = no limit). |

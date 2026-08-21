@@ -34,6 +34,7 @@ Syntaxe : ngPost (options)* (-i &lt;fichier ou dossier&gt; | --auto &lt;dossier&
         --regenerate_nzb &lt;id&gt; : regenere un nzb depuis l'historique (utiliser -o pour definir le chemin de sortie)
         --include_password    : inclut le mot de passe d'archive stocke dans la sortie regeneree/affichee
         --post_db &lt;file&gt;      : chemin vers la base SQLite de l'historique structure
+        --export_post_info &lt;id&gt; : ecrit la fiche de post d'un post de l'historique (-o fichier, ou stdout)
         --resume_list         : liste les posts partiels ou pouvant etre repris (ajouter --json)
         --resume_check &lt;id&gt;   : affiche l'etat de reprise d'un post
         --resume_post &lt;ids&gt;   : reprend un ou plusieurs ids de posts (separes par des virgules)
@@ -54,13 +55,30 @@ Syntaxe : ngPost (options)* (-i &lt;fichier ou dossier&gt; | --auto &lt;dossier&
         -o ou --output     : chemin du fichier de sortie (nzb)
         -x ou --obfuscate  : obfusque les sujets des articles (ATTENTION : vous ne retrouverez pas votre post si vous perdez le fichier nzb)
         -g ou --groups     : newsgroups ou poster les fichiers (separes par des virgules, sans espace)
-        -m ou --meta       : metadonnees supplementaires dans l'en-tete (typiquement "password=qwerty42")
+        -m ou --meta       : un de vos champs, ecrit dans la fiche de post ET publie dans l'en-tete du nzb (typiquement "password=qwerty42")
+        --post_meta        : un de vos champs, ecrit uniquement dans la fiche de post, jamais publie dans le nzb (ex : "title=Photo backup 2026")
         -f ou --from       : email du posteur (aleatoire s'il n'est pas fourni)
         -a ou --article_size: taille des articles (valeur par defaut : 716800)
         -z ou --msg_id     : signature du msg id, apres le @ (valeur par defaut : ngPost)
         -r ou --retry      : nombre de tentatives pour un article en erreur (defaut : 5)
         -t ou --thread     : nombre de threads (les connexions seront reparties entre eux)
         --gen_from         : genere un nouvel email aleatoire pour chaque post (--auto ou --monitor)
+
+// fiches de post, post-commandes et envoi du nzb
+        --post_info_template: fichier modele utilise pour ecrire une fiche de post a cote du nzb
+        --post_info_output : ou ecrire la fiche de post (variables autorisees)
+        --no_post_info     : n'ecrire aucune fiche de post pour ce lancement, quoi que dise la configuration (vos champs --meta restent publies dans le nzb)
+        --post_info_only_on_success: n'ecrire la fiche de post que si le post a totalement reussi (defaut)
+        --no_post_info_only_on_success: ecrire la fiche de post meme pour un post echoue ou partiel
+        --nzb_post_cmd     : commande a lancer a la fin de chaque post, repetable ; remplace celles du fichier de configuration
+        --post_cmd_timeout : secondes avant de tuer une post-commande bloquee (0 : sans limite)
+        --post_cmd_fail_is_error: une post-commande en echec fait sortir ngPost en erreur
+        --no_post_cmd_fail_is_error: une post-commande en echec est seulement signalee (defaut)
+        --post_cmd_expose_password: mettre le mot de passe de l'archive dans l'environnement et le json donnes aux post-commandes
+        --no_post_cmd_expose_password: les en tenir a l'ecart (defaut)
+        --nzb_upload_url   : envoyer le nzb vers cette URL (ftp, http ou https)
+        --nzb_upload_timeout: secondes avant d'abandonner un envoi de nzb bloque (0 : sans limite)
+        --post_history     : ancien fichier d'historique csv, une ligne ajoutee par post
 
 // compression et support par2
         --tmp_dir          : dossier temporaire ou seront stockes les fichiers compresses et par2
@@ -181,8 +199,9 @@ signale sur la sortie d'erreur.
 
 Le meme modele est utilise automatiquement apres chaque post quand
 `POST_INFO_TEMPLATE` est renseigne. Les metadonnees se donnent avec
-`--post_meta "nom=valeur"` (prive) ou `-m "nom=valeur"` (publie aussi dans le
-NZB). Voir [Fiches de post](Post-Info-Files-fr).
+`--post_meta "nom=valeur"` ou `-m "nom=valeur"` : les deux ecrivent le champ
+dans la fiche, et `-m` le publie en plus dans l'en-tete du nzb. Voir
+[Fiches de post](Post-Info-Files-fr).
 
 ### Reprendre des posts partiels ou echoues
 

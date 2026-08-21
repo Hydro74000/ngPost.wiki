@@ -34,6 +34,7 @@ Syntax: ngPost (options)* (-i <file or folder> | --auto <folder> | --monitor <fo
         --regenerate_nzb &lt;id&gt; : regenerate an nzb from the history (use -o to set the output path)
         --include_password    : include the stored archive password in regenerated/shown output
         --post_db &lt;file&gt;      : path to the structured SQLite history database
+        --export_post_info &lt;id&gt; : write the post info file of a post from history (-o file, or stdout)
         --resume_list         : list resumable or partial posts (add --json)
         --resume_check &lt;id&gt;   : show the resume status for one post
         --resume_post &lt;ids&gt;   : resume one or several post ids (coma separated)
@@ -54,13 +55,30 @@ Syntax: ngPost (options)* (-i <file or folder> | --auto <folder> | --monitor <fo
         -o or --output     : output file path (nzb)
         -x or --obfuscate  : obfuscate the subjects of the articles (CAREFUL you won't find your post if you lose the nzb file)
         -g or --groups     : newsgroups where to post the files (coma separated without space)
-        -m or --meta       : extra meta data in header (typically "password=qwerty42")
+        -m or --meta       : one of your fields, written in the post info file AND published in the nzb header (typically "password=qwerty42")
+        --post_meta        : one of your fields, written in the post info file only, never published in the nzb (ex: "title=Photo backup 2026")
         -f or --from       : poster email (random one if not provided)
         -a or --article_size: article size (default one: 716800)
         -z or --msg_id     : msg id signature, after the @ (default one: ngPost)
         -r or --retry      : number of time we retry to an Article that failed (default: 5)
         -t or --thread     : number of Threads (the connections will be distributed amongs them)
         --gen_from         : generate a new random email for each Post (--auto or --monitor)
+
+// post info files, post commands and nzb upload
+        --post_info_template: template file used to write a post info file next to the nzb
+        --post_info_output : where to write the post info file (variables allowed)
+        --no_post_info     : write no post info file for this run, whatever the config says (your --meta fields are still published in the nzb)
+        --post_info_only_on_success: only write the post info file when the post fully succeeded (default)
+        --no_post_info_only_on_success: write the post info file even for a failed or partial post
+        --nzb_post_cmd     : command to run at the end of each post, repeatable; replaces the ones from the config file
+        --post_cmd_timeout : seconds before a stuck post command is killed (0: no limit)
+        --post_cmd_fail_is_error: a failed post command makes ngPost exit with an error
+        --no_post_cmd_fail_is_error: a failed post command is only reported (default)
+        --post_cmd_expose_password: put the archive password in the environment and json given to post commands
+        --no_post_cmd_expose_password: keep the archive password out of them (default)
+        --nzb_upload_url   : upload the nzb to this URL (ftp, http or https)
+        --nzb_upload_timeout: seconds before a stuck nzb upload is given up (0: no limit)
+        --post_history     : legacy csv history file, one line appended per post
 
 // for compression and par2 support
         --tmp_dir          : temporary folder where the compressed files and par2 will be stored
@@ -183,8 +201,9 @@ For a post made before this feature existed, the par2 percentage, the source
 name and your own metadata come out empty, and ngPost says so on stderr.
 
 The same model is used automatically after each post when `POST_INFO_TEMPLATE`
-is set. Metadata are given with `--post_meta "name=value"` (private) or
-`-m "name=value"` (also published in the NZB). See [Post info files](Post-Info-Files).
+is set. Your fields are given with `--post_meta "name=value"` or
+`-m "name=value"`: both are written in the sheet, and `-m` publishes the field
+in the nzb header on top of that. See [Post info files](Post-Info-Files).
 ### Resuming partial or failed posts
 
 When a post is interrupted (network loss, crash, …), the articles that never reached the
