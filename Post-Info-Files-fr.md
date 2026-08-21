@@ -48,6 +48,16 @@ groupes =__groups__
 ```
 
 Tout ce qui est écrit `__comme_ceci__` est une variable que ngPost remplace.
+Tout le reste est écrit exactement comme vous l'avez tapé : texte et variables
+se mélangent librement sur une même ligne :
+
+```ini
+commentaire =filmé par moi, __originalName__, posté dans __groups__
+```
+
+Une ligne commençant par `#` en **première colonne** est un commentaire : elle
+n'est pas écrite dans la fiche. Décalez-la d'une espace si vous voulez malgré
+tout qu'elle soit écrite. Il n'y a rien d'autre à retenir comme échappement.
 
 **2.** Posez ce fichier là où vous pouvez le lire. À côté de votre
 `ngPost.conf` est le plus simple :
@@ -128,21 +138,33 @@ Le Post Auto propose les deux mêmes contrôles, à une différence près : ce q
 vous y réglez vaut pour **tous les posts que ce lancement va créer**, et non
 pour un seul.
 
-### Lire le tableau
+### Les deux moitiés de la fenêtre
 
-Le tableau n'est pas une liste de cases à remplir : c'est **la fiche que le
-modèle produit**, ligne par ligne, dans l'ordre du modèle.
+La fenêtre contient deux choses différentes, et les garder séparées est tout
+l'intérêt :
 
-- les lignes nommées `__comme_ceci__` sont remplies par ngPost. Elles ne
-  s'éditent pas et ne se suppriment pas : seul le modèle décide si elles sont
-  là. Quand la valeur est déjà connue au moment où vous préparez le post (le
-  nom de l'archive, les groupes, le posteur, le pourcentage par2, le nom du
-  nzb), elle est affichée ; quand elle ne peut exister qu'une fois le post
-  terminé (la taille, les compteurs, le statut, la vitesse), la ligne reste
-  vide et indique ce qu'elle contiendra. Un mot de passe n'est jamais affiché
-  en clair, seulement signalé comme présent.
-- les autres lignes sont **les vôtres** : un nom, une valeur, et la case
-  *Aussi dans le NZB*.
+**Le modèle — le fichier, ligne par ligne.** C'est le fichier lui-même. Une
+ligne du tableau par ligne du fichier, dans son ordre : le nom à gauche du `=`,
+le contenu à droite (du texte, des variables, ou les deux), et ce qui va
+sortir. Les commentaires y figurent aussi, en gris et marqués *(non écrit)*.
+Vous pouvez modifier une ligne, en insérer une sous celle qui est sélectionnée,
+ou en supprimer une — mais ces changements n'atteignent le disque que par
+**Enregistrer sous…**, car le post lit le fichier, pas ce tableau. Si vous
+sortez sans avoir enregistré, ngPost vous le dit plutôt que de vous montrer une
+fiche et d'en écrire une autre.
+
+**Vos champs — les valeurs de ce post.** Une ligne par `__meta:nom__` que le
+modèle utilise, où qu'il apparaisse — seul sur une ligne ou au milieu d'une
+phrase. Ces valeurs appartiennent au post, jamais au modèle : elles ne sont
+jamais écrites dans le fichier du dessus. *Ajouter un champ* crée à la fois la
+valeur et la ligne qui l'écrit.
+
+La troisième colonne est un aperçu vivant : tapez un titre et la ligne qui
+l'utilise se met à jour. Une valeur déjà connue au moment où vous préparez le
+post s'affiche telle qu'elle sortira ; une valeur qui n'existera qu'une fois le
+post terminé reste vide et indique *rempli après le post*. Et elle affiche le
+mot de passe si votre modèle l'écrit : cette colonne, c'est ce que le fichier
+contiendra, et l'y cacher serait un mensonge confortable.
 
 Le bouton **? Que puis-je mettre dans un modèle** liste toutes les variables
 que ngPost connaît, ce que chacune contient, et si elle existe avant ou après
@@ -249,11 +271,9 @@ Un titre, un lien vers un portail, une catégorie : ngPost ne peut pas les
 inventer, c'est vous qui les saisissez.
 
 **Dans l'interface** : dans l'onglet de post, cochez *Créer une fiche de post*,
-puis cliquez sur *Informations du post…*. La fenêtre qui s'ouvre permet de
-choisir le modèle et de remplir vos lignes. Le nom à gauche est ce que vous
-écrivez entre `__meta:` et `__` dans votre modèle. Après avoir choisi un
-modèle, *Lire ses champs* propose exactement les champs que ce modèle réclame :
-vous n'avez rien à deviner.
+puis cliquez sur *Informations du post…*. Chaque `__meta:nom__` utilisé par
+votre modèle apparaît dans le tableau *Vos champs*, en bas de la fenêtre, en
+attente d'une valeur : vous n'avez rien à deviner ni à déclarer.
 
 **En ligne de commande** :
 

@@ -46,7 +46,17 @@ archive =__rarName__
 groups =__groups__
 ```
 
-Everything written `__like_this__` is a variable that ngPost replaces.
+Everything written `__like_this__` is a variable that ngPost replaces. Every
+other character is written exactly as you typed it, so text and variables mix
+freely on one line:
+
+```ini
+comment =shot by me, __originalName__, posted in __groups__
+```
+
+A line starting with `#` in the **first column** is a comment: it is not
+written to the sheet. Indent it by one space if you want it written after all.
+There is no other escaping to learn.
 
 **2.** Put that file where you can read it. Next to your `ngPost.conf` is the
 simplest choice:
@@ -121,19 +131,30 @@ rather than a path to type:
 Auto Post has the same pair of controls, with one difference: what you set
 there applies to **every post that run creates**, not to a single one.
 
-### Reading the table
+### The two halves of the window
 
-The table is not a list of blanks: it is the **sheet the model produces**, line
-by line, in the model's own order.
+The window holds two different things, and keeping them apart is the whole
+point:
 
-- lines named `__like_this__` are filled in by ngPost. They cannot be edited or
-  removed — only the model decides whether they are there. When the value is
-  already known while you prepare the post (the archive name, the groups, the
-  poster, the par2 percentage, the nzb name), it is shown; when it can only
-  exist once the post is over (the size, the counters, the status, the speed),
-  the line stays empty and says what it will hold. A password is never printed
-  on screen, only shown as present.
-- the other lines are **yours**: a name, a value, and the *Also in NZB* box.
+**The model — the file, line by line.** This *is* the file. One row per line,
+in the file's order: the name on the left of the `=`, the content on the right
+(text, variables, or both), and what will come out. Comments appear too, greyed
+and marked *(not written)*. You can change a line, add one under the selected
+one, or drop one — but these changes only reach the disk through **Save as…**,
+because the post reads the file, not this table. If you leave with unsaved
+changes, ngPost says so rather than showing you one sheet and writing another.
+
+**Your fields — the values of this post.** One row per `__meta:name__` the
+model uses, wherever it appears — alone on a line or in the middle of a
+sentence. These values belong to the post, never to the model, so they are
+never written into the file above. *Add a field* creates both the value and the
+line that writes it.
+
+The third column is a live preview: type a title and the line that uses it
+updates. A value already known while you prepare the post is shown as it will
+be; one that only exists once the post is over stays blank and says *filled in
+after the post*. And it shows the password if your model writes it — the column
+is what the file will hold, so hiding it there would be a comfortable lie.
 
 The **? What can I put in a model** button lists every variable ngPost knows,
 what each one holds, and whether it exists before or after the post. It is
@@ -238,10 +259,9 @@ The format between `:` and `__` is a [Qt date format](https://doc.qt.io/qt-6/qda
 A title, a portal link, a category: ngPost cannot invent those, you type them.
 
 **In the interface**: in the posting tab, tick *Create a post info file*, then
-click *Post information…*. The dialog lets you pick the model and fill in your
-lines. The name on the left is what you write between `__meta:` and `__` in
-your model. Choosing a model and clicking *Read its fields* offers exactly the
-fields that model asks for, so you have nothing to guess.
+click *Post information…*. Every `__meta:name__` your model uses appears in the
+*Your fields* table at the bottom of the window, waiting for a value — you have
+nothing to guess and nothing to declare.
 
 **On the command line**:
 
