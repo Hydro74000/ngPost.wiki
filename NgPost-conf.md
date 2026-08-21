@@ -212,6 +212,8 @@ If several `NZB_POST_CMD` lines are present, ngPost runs all of them after each 
 
 ### Environment variables
 
+*From version 5.4.3 on.*
+
 Every fixed placeholder above is also passed as an environment variable, named
 `NGPOST_` plus the placeholder in capitals: `NGPOST_NZB_PATH`,
 `NGPOST_POST_SIZE`, `NGPOST_ORIGINAL_NAME`, `NGPOST_POST_INFO_PATH`... A script
@@ -229,6 +231,8 @@ The archive password is **not** in the environment nor in the json unless
 `POST_CMD_EXPOSE_PASSWORD = true`. `__rarPass__` as an argument always works.
 
 ### How the commands run
+
+*From version 5.4.3 on.*
 
 - One after the other, in the order they appear, and after the NZB upload if
   `NZB_UPLOAD_URL` is set.
@@ -257,6 +261,8 @@ NZB_POST_CMD = ~/scripts/notify-post.sh "__nzbName__" "__groups__" "__rarName__"
 In this example, both commands run after every post. The first command archives the generated NZB file; the second calls a script with the post name, groups, archive name and password.
 
 ## Post info files
+
+*From version 5.4.3 on.*
 
 After each post ngPost can write a small text file describing it, from a model
 you provide. This is what an index asking for a "record sheet" needs.

@@ -37,8 +37,8 @@ Domaines :
 ### Automatisation des posts
 - Scanne un dossier et poste automatiquement chaque fichier/dossier apres compression.
 - Accessible via l'option de ligne de commande `--auto` ou l'onglet "Auto Posting" dans l'interface graphique.
-- **Fiches de post** : écrire un petit fichier texte décrivant chaque post, à partir d'un modèle que vous fournissez. ngPost ne connaît aucun format d'index, donc n'importe quel index peut être servi en distribuant son propre modèle. Voir [Fiches de post](Post-Info-Files-fr).
-- **Commandes post-NZB** : exécuter des scripts après chaque post, avec toutes les valeurs du post disponibles en variable ou en variable d'environnement. ngPost les attend avant de se terminer et rapporte ce qu'elles ont renvoyé.
+- **Fiches de post** *(5.4.3+)* : écrire un petit fichier texte décrivant chaque post, à partir d'un modèle que vous fournissez. ngPost ne connaît aucun format d'index, donc n'importe quel index peut être servi en distribuant son propre modèle. Voir [Fiches de post](Post-Info-Files-fr).
+- **Commandes post-NZB** *(améliorées en 5.4.3)* : exécuter des scripts après chaque post, avec toutes les valeurs du post disponibles en variable ou en variable d'environnement. ngPost les attend avant de se terminer et rapporte ce qu'elles ont renvoyé.
 
 ### Compression et generation Par2
 - Compression avec RAR ou 7zip, avec obfuscation aleatoire du nom et protection par mot de passe.

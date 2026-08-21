@@ -4,6 +4,9 @@
 
 Languages: English | [Français](Post-Info-Files-fr)
 
+> **From version 5.4.3 on.** Everything on this page needs ngPost 5.4.3 or
+> later; earlier versions have no post info files.
+
 On this page:
 - [What is a post info file?](#what-is-a-post-info-file)
 - [In 3 minutes](#in-3-minutes)

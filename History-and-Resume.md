@@ -49,7 +49,7 @@ ngPost --resume_post 42
 
 Add `--json` to list/check commands when you need machine-readable output.
 
-*Export info file…* (button or right click in the History tab, `--export_post_info` on the command line) writes the record sheet of a past post from a model you provide. Posts made before that feature existed have no par2 percentage, no source name and no metadata recorded: those lines come out empty, and ngPost says so. See [Post info files](Post-Info-Files).
+*Export info file…* *(from 5.4.3 on)* (button or right click in the History tab, `--export_post_info` on the command line) writes the record sheet of a past post from a model you provide. Posts made before that feature existed have no par2 percentage, no source name and no metadata recorded: those lines come out empty, and ngPost says so. See [Post info files](Post-Info-Files).
 
 ## Importing legacy CSV history
 

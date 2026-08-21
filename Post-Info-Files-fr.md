@@ -4,6 +4,10 @@
 
 Langues : [English](Post-Info-Files) | Français
 
+> **À partir de la version 5.4.3.** Tout ce que décrit cette page demande
+> ngPost 5.4.3 ou plus récent ; les versions antérieures n'ont pas de fiches
+> de post.
+
 Sur cette page :
 - [C'est quoi une fiche de post ?](#cest-quoi-une-fiche-de-post-)
 - [En 3 minutes](#en-3-minutes)

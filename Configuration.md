@@ -74,6 +74,8 @@ See [History and resume](History-and-Resume) for the full workflow.
 
 ## Post info files
 
+*From version 5.4.3 on.*
+
 ngPost can write a small text file next to each NZB, describing the post: name,
 size, archive name, plus your own title, portal link or category. Some Usenet
 indexes ask for such a file.

@@ -167,6 +167,8 @@ ngPost --regenerate_nzb 42 -o output.nzb --include_password
 
 ### Exporting a post info file
 
+*From version 5.4.3 on.*
+
 The record sheet of a post already in the history, from a model you provide.
 
 ```bash
@@ -214,6 +216,8 @@ ngPost --history_import_csv /path/to/POST_HISTORY.csv
 The original CSV file is preserved; ngPost also imports it automatically on first launch.
 
 ## Driving post automation without a configuration file
+
+*From version 5.4.3 on.*
 
 Everything the configuration file can say about post info files, post commands and the nzb upload is also a command line option, so ngPost can be driven from a script or a container with no `ngPost.conf` at all. What is given on the command line always wins over the configuration file.
 

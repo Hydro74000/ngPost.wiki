@@ -162,6 +162,8 @@ ngPost --regenerate_nzb 42 -o output.nzb --include_password
 
 ### Exporter une fiche de post
 
+*À partir de la version 5.4.3.*
+
 La fiche d'un post deja present dans l'historique, a partir d'un modele que vous
 fournissez.
 
@@ -211,6 +213,8 @@ ngPost --history_import_csv /path/to/POST_HISTORY.csv
 Le fichier CSV original est conserve ; ngPost l'importe aussi automatiquement au premier lancement.
 
 ## Piloter l'automatisation des posts sans fichier de configuration
+
+*À partir de la version 5.4.3.*
 
 Tout ce que le fichier de configuration peut dire des fiches de post, des post-commandes et de l'envoi du nzb existe aussi en option de ligne de commande : ngPost se pilote donc depuis un script ou un conteneur sans aucun `ngPost.conf`. Ce qui est donné en ligne de commande l'emporte toujours sur le fichier de configuration.
 

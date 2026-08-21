@@ -37,8 +37,8 @@ Feature areas:
 ### Post Automation
 - Scan a folder and automatically post each file/folder after compression.
 - Accessible via the `--auto` command-line option or the "Auto Posting" tab in the GUI.
-- **Post info files**: write a small text file describing each post, from a model you provide. ngPost knows no index format, so any index can be served by shipping its own model. See [Post info files](Post-Info-Files).
-- **Post commands**: run scripts after each post, with every post value available as a variable or an environment variable. ngPost waits for them before quitting, and reports what they returned.
+- **Post info files** *(5.4.3+)*: write a small text file describing each post, from a model you provide. ngPost knows no index format, so any index can be served by shipping its own model. See [Post info files](Post-Info-Files).
+- **Post commands** *(improved in 5.4.3)*: run scripts after each post, with every post value available as a variable or an environment variable. ngPost waits for them before quitting, and reports what they returned.
 
 ### Compression and Par2 Generation
 - Compress using RAR or 7zip with random name obfuscation and password protection.

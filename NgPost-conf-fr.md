@@ -212,6 +212,8 @@ Si plusieurs lignes `NZB_POST_CMD` sont présentes, ngPost les exécute toutes a
 
 ### Variables d'environnement
 
+*À partir de la version 5.4.3.*
+
 Chaque placeholder fixe ci-dessus est aussi transmis en variable
 d'environnement, nommée `NGPOST_` suivi du placeholder en majuscules :
 `NGPOST_NZB_PATH`, `NGPOST_POST_SIZE`, `NGPOST_ORIGINAL_NAME`,
@@ -232,6 +234,8 @@ sauf si `POST_CMD_EXPOSE_PASSWORD = true`. `__rarPass__` en argument fonctionne
 toujours.
 
 ### Comment les commandes s'exécutent
+
+*À partir de la version 5.4.3.*
 
 - L'une après l'autre, dans l'ordre d'apparition, et après l'envoi du NZB si
   `NZB_UPLOAD_URL` est renseigné.
@@ -261,6 +265,8 @@ NZB_POST_CMD = ~/scripts/notify-post.sh "__nzbName__" "__groups__" "__rarName__"
 Dans cet exemple, les deux commandes sont lancées après chaque post. La première archive le fichier NZB généré ; la seconde appelle un script avec le nom du post, les groupes, le nom d'archive et le mot de passe.
 
 ## Fiches de post
+
+*À partir de la version 5.4.3.*
 
 Après chaque post, ngPost peut écrire un petit fichier texte le décrivant, à
 partir d'un modèle que vous fournissez. C'est ce que réclame un index qui

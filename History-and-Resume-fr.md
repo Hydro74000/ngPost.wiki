@@ -49,7 +49,7 @@ ngPost --resume_post 42
 
 Ajoutez `--json` aux commandes de liste/vérification lorsque vous voulez une sortie lisible par des scripts.
 
-*Exporter la fiche…* (bouton ou clic droit dans l'onglet History, `--export_post_info` en ligne de commande) écrit la fiche d'un ancien post à partir d'un modèle que vous fournissez. Les posts réalisés avant l'existence de cette fonctionnalité n'ont ni pourcentage par2, ni nom source, ni métadonnées enregistrés : ces lignes ressortent vides, et ngPost le signale. Voir [Fiches de post](Post-Info-Files-fr).
+*Exporter la fiche…* *(à partir de la 5.4.3)* (bouton ou clic droit dans l'onglet History, `--export_post_info` en ligne de commande) écrit la fiche d'un ancien post à partir d'un modèle que vous fournissez. Les posts réalisés avant l'existence de cette fonctionnalité n'ont ni pourcentage par2, ni nom source, ni métadonnées enregistrés : ces lignes ressortent vides, et ngPost le signale. Voir [Fiches de post](Post-Info-Files-fr).
 
 ## Importer l'ancien historique CSV
 
