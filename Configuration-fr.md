@@ -74,7 +74,7 @@ Consultez [Historique et reprise](History-and-Resume-fr) pour le workflow comple
 
 ## Fiches de post
 
-*À partir de la version 5.4.3.*
+*À partir de la version 5.5.*
 
 ngPost peut écrire un petit fichier texte à côté de chaque NZB, décrivant le
 post : nom, taille, nom d'archive, plus votre propre titre, lien vers un portail

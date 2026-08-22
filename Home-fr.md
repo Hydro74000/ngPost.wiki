@@ -4,7 +4,7 @@
 
 Langues: [English](Home) | Français
 
-ngPost v5.4.0 est un outil Usenet rapide, disponible en ligne de commande et avec interface graphique, destine a poster des binaires de facon sure et efficace. Developpe en C++17 avec [Qt 6.8.2](https://www.qt.io/blog/qt-6.8.2-released), il propose la compression de fichiers, la generation de fichiers par2, un historique structure avec reprise au niveau des articles, ainsi qu'une file d'attente pour gerer plusieurs envois.
+ngPost v5.5 est un outil Usenet rapide, disponible en ligne de commande et avec interface graphique, destine a poster des binaires de facon sure et efficace. Developpe en C++17 avec [Qt 6.8.2](https://www.qt.io/blog/qt-6.8.2-released), il propose la compression de fichiers, la generation de fichiers par2, un historique structure avec reprise au niveau des articles, ainsi qu'une file d'attente pour gerer plusieurs envois.
 
 ![ngPost_v5.3.0](https://github.com/Hydro74000/ngPost/blob/master/pics/ngPost_v5.3.0.png?raw=true)
 

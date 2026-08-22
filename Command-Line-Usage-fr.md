@@ -119,12 +119,12 @@ Syntaxe : ngPost (options)* (-i &lt;fichier ou dossier&gt; | --auto &lt;dossier&
         -n ou --connection : nombre de connexions NNTP
 
 Exemples :
-  - avec surcharge VPN : ngPost-v5.4.0-x86_64.AppImage -i /data/myPost --pack --vpn --vpn_profile Mullvad-NL
-  - avec surveillance : ngPost-v5.4.0-x86_64.AppImage --monitor /data/folder1 --auto_compress --rm_posted --disp_progress files
-  - avec auto-post : ngPost-v5.4.0-x86_64.AppImage --auto /data/folder1 --compress --gen_par2 --gen_name --gen_pass --rar_size 42 --disp_progress files
-  - avec options NFO : ngPost-v5.4.0-x86_64.AppImage -i /data/myPost --auto_compress --keep_nfo_extension --nzb_copy_nfo
-  - lister l'historique en JSON : ngPost-v5.4.0-x86_64.AppImage --history --json
-  - reprendre un post echoue : ngPost-v5.4.0-x86_64.AppImage --resume_post 42
+  - avec surcharge VPN : ngPost-v5.5-x86_64.AppImage -i /data/myPost --pack --vpn --vpn_profile Mullvad-NL
+  - avec surveillance : ngPost-v5.5-x86_64.AppImage --monitor /data/folder1 --auto_compress --rm_posted --disp_progress files
+  - avec auto-post : ngPost-v5.5-x86_64.AppImage --auto /data/folder1 --compress --gen_par2 --gen_name --gen_pass --rar_size 42 --disp_progress files
+  - avec options NFO : ngPost-v5.5-x86_64.AppImage -i /data/myPost --auto_compress --keep_nfo_extension --nzb_copy_nfo
+  - lister l'historique en JSON : ngPost-v5.5-x86_64.AppImage --history --json
+  - reprendre un post echoue : ngPost-v5.5-x86_64.AppImage --resume_post 42
 </pre>
 
 ## Historique & reprise (CLI)
@@ -180,7 +180,7 @@ ngPost --regenerate_nzb 42 -o output.nzb --include_password
 
 ### Exporter une fiche de post
 
-*À partir de la version 5.4.3.*
+*À partir de la version 5.5.*
 
 La fiche d'un post deja present dans l'historique, a partir d'un modele que vous
 fournissez.
@@ -233,7 +233,7 @@ Le fichier CSV original est conserve ; ngPost l'importe aussi automatiquement au
 
 ## Piloter l'automatisation des posts sans fichier de configuration
 
-*À partir de la version 5.4.3.*
+*À partir de la version 5.5.*
 
 Tout ce que le fichier de configuration peut dire des fiches de post, des post-commandes et de l'envoi du nzb existe aussi en option de ligne de commande : ngPost se pilote donc depuis un script ou un conteneur sans aucun `ngPost.conf`. Ce qui est donné en ligne de commande l'emporte toujours sur le fichier de configuration.
 

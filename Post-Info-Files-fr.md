@@ -4,8 +4,8 @@
 
 Langues : [English](Post-Info-Files) | Français
 
-> **À partir de la version 5.4.3.** Tout ce que décrit cette page demande
-> ngPost 5.4.3 ou plus récent ; les versions antérieures n'ont pas de fiches
+> **À partir de la version 5.5.** Tout ce que décrit cette page demande
+> ngPost 5.5 ou plus récent ; les versions antérieures n'ont pas de fiches
 > de post.
 
 Sur cette page :
@@ -122,7 +122,7 @@ copier, mais ce dossier n'a rien de spécial : ce ne sont que des exemples.
 
 ### Choisir le modèle dans l'interface
 
-*À partir de la version 5.4.3*, la fenêtre *Informations du post…* propose une
+*À partir de la version 5.5*, la fenêtre *Informations du post…* propose une
 liste de modèles plutôt qu'un chemin à saisir :
 
 - le modèle de votre configuration (`POST_INFO_TEMPLATE`) arrive en premier,
@@ -245,7 +245,7 @@ inaperçue.
 | `__avgSpeed__` | `12.5 MB/s` | vitesse moyenne |
 | `__durationSec__` | `200` | durée en secondes |
 | `__postId__` | `42` | identifiant dans la base d'historique |
-| `__appVersion__` | `5.5.0` | le ngPost qui a fait le post |
+| `__appVersion__` | `5.5` | le ngPost qui a fait le post |
 
 ### Dates
 

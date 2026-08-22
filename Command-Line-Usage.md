@@ -119,12 +119,12 @@ Syntax: ngPost (options)* (-i <file or folder> | --auto <folder> | --monitor <fo
         -n or --connection : number of NNTP connections
 
 Examples:
-  - with VPN override: ngPost-v5.4.0-x86_64.AppImage -i /data/myPost --pack --vpn --vpn_profile Mullvad-NL
-  - with monitoring: ngPost-v5.4.0-x86_64.AppImage --monitor /data/folder1 --auto_compress --rm_posted --disp_progress files
-  - with auto post: ngPost-v5.4.0-x86_64.AppImage --auto /data/folder1 --compress --gen_par2 --gen_name --gen_pass --rar_size 42 --disp_progress files
-  - with NFO options: ngPost-v5.4.0-x86_64.AppImage -i /data/myPost --auto_compress --keep_nfo_extension --nzb_copy_nfo
-  - list history as JSON: ngPost-v5.4.0-x86_64.AppImage --history --json
-  - resume a failed post: ngPost-v5.4.0-x86_64.AppImage --resume_post 42
+  - with VPN override: ngPost-v5.5-x86_64.AppImage -i /data/myPost --pack --vpn --vpn_profile Mullvad-NL
+  - with monitoring: ngPost-v5.5-x86_64.AppImage --monitor /data/folder1 --auto_compress --rm_posted --disp_progress files
+  - with auto post: ngPost-v5.5-x86_64.AppImage --auto /data/folder1 --compress --gen_par2 --gen_name --gen_pass --rar_size 42 --disp_progress files
+  - with NFO options: ngPost-v5.5-x86_64.AppImage -i /data/myPost --auto_compress --keep_nfo_extension --nzb_copy_nfo
+  - list history as JSON: ngPost-v5.5-x86_64.AppImage --history --json
+  - resume a failed post: ngPost-v5.5-x86_64.AppImage --resume_post 42
 </pre>
 
 ## History &amp; Resume (CLI)
@@ -185,7 +185,7 @@ ngPost --regenerate_nzb 42 -o output.nzb --include_password
 
 ### Exporting a post info file
 
-*From version 5.4.3 on.*
+*From version 5.5 on.*
 
 The record sheet of a post already in the history, from a model you provide.
 
@@ -236,7 +236,7 @@ The original CSV file is preserved; ngPost also imports it automatically on firs
 
 ## Driving post automation without a configuration file
 
-*From version 5.4.3 on.*
+*From version 5.5 on.*
 
 Everything the configuration file can say about post info files, post commands and the nzb upload is also a command line option, so ngPost can be driven from a script or a container with no `ngPost.conf` at all. What is given on the command line always wins over the configuration file.
 

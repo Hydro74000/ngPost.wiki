@@ -4,7 +4,7 @@
 
 Languages: English | [Français](Post-Info-Files-fr)
 
-> **From version 5.4.3 on.** Everything on this page needs ngPost 5.4.3 or
+> **From version 5.5 on.** Everything on this page needs ngPost 5.5 or
 > later; earlier versions have no post info files.
 
 On this page:
@@ -116,7 +116,7 @@ copy, but there is nothing special about that folder: it is just examples.
 
 ### Choosing the model in the interface
 
-*From version 5.4.3 on*, the *Post information…* dialog offers a list of models
+*From version 5.5 on*, the *Post information…* dialog offers a list of models
 rather than a path to type:
 
 - the model from your configuration (`POST_INFO_TEMPLATE`) comes first, marked
@@ -233,7 +233,7 @@ about it in the log, so a typo is visible rather than silent.
 | `__avgSpeed__` | `12.5 MB/s` | average speed |
 | `__durationSec__` | `200` | duration in seconds |
 | `__postId__` | `42` | id in the history database |
-| `__appVersion__` | `5.5.0` | the ngPost that made the post |
+| `__appVersion__` | `5.5` | the ngPost that made the post |
 
 ### Dates
 

@@ -212,7 +212,7 @@ Si plusieurs lignes `NZB_POST_CMD` sont présentes, ngPost les exécute toutes a
 
 ### Variables d'environnement
 
-*À partir de la version 5.4.3.*
+*À partir de la version 5.5.*
 
 Chaque placeholder fixe ci-dessus est aussi transmis en variable
 d'environnement, nommée `NGPOST_` suivi du placeholder en majuscules :
@@ -235,7 +235,7 @@ toujours.
 
 ### Comment les commandes s'exécutent
 
-*À partir de la version 5.4.3.*
+*À partir de la version 5.5.*
 
 - L'une après l'autre, dans l'ordre d'apparition, et après l'envoi du NZB si
   `NZB_UPLOAD_URL` est renseigné.
@@ -266,7 +266,7 @@ Dans cet exemple, les deux commandes sont lancées après chaque post. La premi�
 
 ## Fiches de post
 
-*À partir de la version 5.4.3.*
+*À partir de la version 5.5.*
 
 Après chaque post, ngPost peut écrire un petit fichier texte le décrivant, à
 partir d'un modèle que vous fournissez. C'est ce que réclame un index qui
