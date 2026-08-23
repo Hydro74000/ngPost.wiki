@@ -272,13 +272,14 @@ Le format entre `:` et `__` est un [format de date Qt](https://doc.qt.io/qt-6/qd
 
 ## Une fiche qui n'est pas du texte : JSON ou XML
 
-*À partir de la version 5.4.3.* Un modèle est du texte libre, il peut donc tout
-aussi bien être un document JSON ou XML — un index doté d'une API HTTP préfère
-recevoir ça plutôt que d'analyser du `clé =valeur`.
+Votre fiche n'est pas obligée de ressembler à `nom =valeur`. Ce peut être un
+document JSON ou XML, ce qu'un index doté d'une API web préfère recevoir.
 
-Le piège, c'est l'échappement. Un titre contenant un `"` casse un fichier JSON,
-et un titre contenant un `&` casse un fichier XML. Le modèle **déclare donc ce
-qu'il est**, sur une ligne à lui :
+Dites à ngPost lequel, de l'une de ces deux façons — une seule suffit :
+
+- **nommez votre modèle `fiche.json` ou `fiche.xml`**, ou
+- **écrivez `#!json` (ou `#!xml`) sur une ligne à lui** dans le modèle. C'est
+  un commentaire, il n'apparaît donc jamais dans le fichier obtenu.
 
 ```json
 #!json
@@ -289,39 +290,20 @@ qu'il est**, sur une ligne à lui :
 }
 ```
 
-`#!json` ou `#!xml`, en première colonne d'une ligne. C'est un commentaire, il
-n'apparaît donc jamais dans le fichier produit. À partir de là, chaque valeur
-insérée par ngPost est échappée pour ce format.
+ngPost s'occupe alors des valeurs qu'il insère : un titre contenant un `"` ou
+une `&` ne peut plus casser votre fichier. Il ne touche qu'aux valeurs : vos
+accolades, vos balises et vos noms de champs restent exactement comme vous les
+avez tapés.
 
-**Ou nommez simplement le modèle en conséquence.** Un modèle appelé
-`fiche.json` ou `fiche.xml` n'a besoin d'aucune déclaration : le nom suffit. La
-déclaration l'emporte dès qu'elle est présente, donc un modèle peut porter
-n'importe quel nom et dire quand même ce qu'il produit. Les deux sont utiles :
-nommer est plus court, déclarer survit à un fichier renommé ou partagé, et
-c'est la seule option pour un modèle gardé en `.txt`.
+> **Mettez des guillemets autour de vos nombres.** Une valeur que ngPost n'a
+> rien à remplir sort vide — un ancien post n'a pas de taille, et il n'y a pas
+> de pourcentage par2 quand par2 est désactivé. `"taille": ,` est du JSON
+> cassé, `"taille": ""` non. Partez de `templates/post_info_json.txt` et c'est
+> déjà fait.
 
-> `yaml` n'est délibérément pas géré, ni en déclaration ni en extension. Le
-> guillemetage d'une valeur YAML dépend de l'endroit où elle se trouve dans le
-> document, et le faire à moitié transformerait silencieusement `yes`, `null`
-> ou `1.0` en un booléen, un nul et un nombre au lieu de votre texte.
-
-**Ce sont les valeurs qui sont échappées, jamais votre modèle.** Les accolades,
-les virgules, les balises et les noms de champs sont à vous et restent
-exactement comme vous les avez tapés — ngPost n'a aucune idée de la forme que
-vous voulez. Sans déclaration, rien n'est échappé du tout : c'est ce qui permet
-à une fiche texte d'utiliser n'importe quel séparateur, n'importe quelle
-formulation et de la prose.
-
-> **Mettez vos nombres entre guillemets.** Une donnée que ngPost n'a jamais
-> enregistrée sort vide — un ancien post n'a pas de taille, et il n'y a pas de
-> pourcentage par2 quand par2 est désactivé. `"taille": ,` n'est pas du JSON
-> valide, `"taille": ""` l'est. Le modèle livré
-> `templates/post_info_json.txt` fait ainsi, et un test vérifie qu'il produit
-> toujours du JSON valide pour un post qui n'a rien enregistré.
-
-L'échappement ne concerne que la fiche. Un chemin de sortie et un argument de
-post-commande ne sont jamais échappés : un fichier n'est pas un document, et un
-shell n'est pas du XML.
+Un modèle qui ne dit rien est du texte simple, et rien n'y est modifié : vos
+fiches `nom =valeur` continuent de fonctionner exactement comme avant. YAML
+n'est pas géré.
 
 ## Vos informations, et qui les voit
 

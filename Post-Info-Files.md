@@ -260,13 +260,14 @@ The format between `:` and `__` is a [Qt date format](https://doc.qt.io/qt-6/qda
 
 ## A sheet that is not text: JSON or XML
 
-*From version 5.4.3 on.* A model is free text, so it can just as well be a JSON
-document or an XML one — an index with an HTTP API would rather receive that
-than parse `key =value`.
+Your sheet does not have to look like `name =value`. It can be a JSON or an XML
+document, which is what an index with a web API would rather receive.
 
-The catch is escaping. A title holding a `"` breaks a JSON file, and one
-holding a `&` breaks an XML file. So the model **declares what it is**, on a
-line of its own:
+Tell ngPost which one, in either of these two ways — one is enough:
+
+- **name your model `sheet.json` or `sheet.xml`**, or
+- **write `#!json` (or `#!xml`) on a line of its own** inside the model. It is
+  a comment, so it never shows up in the file you get.
 
 ```json
 #!json
@@ -277,35 +278,17 @@ line of its own:
 }
 ```
 
-`#!json` or `#!xml`, in the first column of a line. It is a comment, so it
-never appears in the produced file. From then on every value ngPost inserts is
-escaped for that format.
+ngPost then takes care of the values it fills in, so a title holding a `"` or
+an `&` cannot break your file. It only touches the values: your braces, your
+tags and your field names stay exactly as you typed them.
 
-**Or just name the model accordingly.** A model called `sheet.json` or
-`sheet.xml` needs no declaration — the name is enough. The declaration wins
-whenever there is one, so a model can be named anything and still say what it
-produces. Both are worth knowing: naming is shorter, declaring survives a file
-being renamed or shared, and it is the only option for a model kept as `.txt`.
+> **Put quotes around your numbers.** A value ngPost has nothing to fill in
+> with comes out empty — an old post has no size, and there is no par2
+> percentage when par2 is off. `"size": ,` is broken JSON, `"size": ""` is
+> fine. Start from `templates/post_info_json.txt` and this is already done.
 
-> `yaml` is deliberately not supported, neither as a declaration nor as an
-> extension. Quoting a YAML value depends on where it sits in the document,
-> and getting it half right would silently turn `yes`, `null` or `1.0` into a
-> boolean, a null and a number instead of your text.
-
-**It escapes the values, never your model.** The braces, the commas, the tags
-and the field names are yours, and stay exactly as you typed them — ngPost has
-no idea what shape you want. Without a declaration nothing is escaped at all,
-which is what lets a plain text sheet use any separator, any wording and any
-prose.
-
-> **Quote your numbers.** A fact ngPost never recorded comes out empty — an
-> older post has no size, and there is no par2 percentage when par2 is off.
-> `"size": ,` is not valid JSON, `"size": ""` is. The shipped
-> `templates/post_info_json.txt` does this, and a test checks that it still
-> produces valid JSON for a post that recorded nothing.
-
-Escaping applies to the sheet only. An output path and a post command argument
-are never escaped: a file is not a document, and a shell is not XML.
+A model that says nothing is plain text, and nothing is changed in it: your
+`name =value` sheets keep working exactly as before. YAML is not supported.
 
 ## Your own information, and who sees it
 
