@@ -258,6 +258,44 @@ The format between `:` and `__` is a [Qt date format](https://doc.qt.io/qt-6/qda
 | `__postInfoPath__` | path of the post info file itself. Empty inside the sheet (it does not exist yet), filled in for the post commands that run right after |
 | `__jsonPath__` | temporary json file describing the whole post, **post commands only**, empty in a sheet |
 
+## A sheet that is not text: JSON or XML
+
+*From version 5.4.3 on.* A model is free text, so it can just as well be a JSON
+document or an XML one — an index with an HTTP API would rather receive that
+than parse `key =value`.
+
+The catch is escaping. A title holding a `"` breaks a JSON file, and one
+holding a `&` breaks an XML file. So the model **declares what it is**, on a
+line of its own:
+
+```json
+#!json
+{
+  "archive": "__rarName__",
+  "title":   "__meta:title__",
+  "size":    "__postSize__"
+}
+```
+
+`#!json` or `#!xml`, in the first column of a line. It is a comment, so it
+never appears in the produced file. From then on every value ngPost inserts is
+escaped for that format.
+
+**It escapes the values, never your model.** The braces, the commas, the tags
+and the field names are yours, and stay exactly as you typed them — ngPost has
+no idea what shape you want. Without a declaration nothing is escaped at all,
+which is what lets a plain text sheet use any separator, any wording and any
+prose.
+
+> **Quote your numbers.** A fact ngPost never recorded comes out empty — an
+> older post has no size, and there is no par2 percentage when par2 is off.
+> `"size": ,` is not valid JSON, `"size": ""` is. The shipped
+> `templates/post_info_json.txt` does this, and a test checks that it still
+> produces valid JSON for a post that recorded nothing.
+
+Escaping applies to the sheet only. An output path and a post command argument
+are never escaped: a file is not a document, and a shell is not XML.
+
 ## Your own information, and who sees it
 
 A title, a portal link, a category: ngPost cannot invent those, you type them.

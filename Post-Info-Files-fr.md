@@ -270,6 +270,47 @@ Le format entre `:` et `__` est un [format de date Qt](https://doc.qt.io/qt-6/qd
 | `__postInfoPath__` | chemin de la fiche elle-même. Vide dans la fiche (elle n'existe pas encore), renseigné pour les post-commandes qui suivent |
 | `__jsonPath__` | fichier json temporaire décrivant tout le post, **post-commandes uniquement**, vide dans une fiche |
 
+## Une fiche qui n'est pas du texte : JSON ou XML
+
+*À partir de la version 5.4.3.* Un modèle est du texte libre, il peut donc tout
+aussi bien être un document JSON ou XML — un index doté d'une API HTTP préfère
+recevoir ça plutôt que d'analyser du `clé =valeur`.
+
+Le piège, c'est l'échappement. Un titre contenant un `"` casse un fichier JSON,
+et un titre contenant un `&` casse un fichier XML. Le modèle **déclare donc ce
+qu'il est**, sur une ligne à lui :
+
+```json
+#!json
+{
+  "archive": "__rarName__",
+  "titre":   "__meta:titre__",
+  "taille":  "__postSize__"
+}
+```
+
+`#!json` ou `#!xml`, en première colonne d'une ligne. C'est un commentaire, il
+n'apparaît donc jamais dans le fichier produit. À partir de là, chaque valeur
+insérée par ngPost est échappée pour ce format.
+
+**Ce sont les valeurs qui sont échappées, jamais votre modèle.** Les accolades,
+les virgules, les balises et les noms de champs sont à vous et restent
+exactement comme vous les avez tapés — ngPost n'a aucune idée de la forme que
+vous voulez. Sans déclaration, rien n'est échappé du tout : c'est ce qui permet
+à une fiche texte d'utiliser n'importe quel séparateur, n'importe quelle
+formulation et de la prose.
+
+> **Mettez vos nombres entre guillemets.** Une donnée que ngPost n'a jamais
+> enregistrée sort vide — un ancien post n'a pas de taille, et il n'y a pas de
+> pourcentage par2 quand par2 est désactivé. `"taille": ,` n'est pas du JSON
+> valide, `"taille": ""` l'est. Le modèle livré
+> `templates/post_info_json.txt` fait ainsi, et un test vérifie qu'il produit
+> toujours du JSON valide pour un post qui n'a rien enregistré.
+
+L'échappement ne concerne que la fiche. Un chemin de sortie et un argument de
+post-commande ne sont jamais échappés : un fichier n'est pas un document, et un
+shell n'est pas du XML.
+
 ## Vos informations, et qui les voit
 
 Un titre, un lien vers un portail, une catégorie : ngPost ne peut pas les
