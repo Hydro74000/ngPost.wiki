@@ -281,6 +281,17 @@ line of its own:
 never appears in the produced file. From then on every value ngPost inserts is
 escaped for that format.
 
+**Or just name the model accordingly.** A model called `sheet.json` or
+`sheet.xml` needs no declaration — the name is enough. The declaration wins
+whenever there is one, so a model can be named anything and still say what it
+produces. Both are worth knowing: naming is shorter, declaring survives a file
+being renamed or shared, and it is the only option for a model kept as `.txt`.
+
+> `yaml` is deliberately not supported, neither as a declaration nor as an
+> extension. Quoting a YAML value depends on where it sits in the document,
+> and getting it half right would silently turn `yes`, `null` or `1.0` into a
+> boolean, a null and a number instead of your text.
+
 **It escapes the values, never your model.** The braces, the commas, the tags
 and the field names are yours, and stay exactly as you typed them — ngPost has
 no idea what shape you want. Without a declaration nothing is escaped at all,

@@ -293,6 +293,18 @@ qu'il est**, sur une ligne à lui :
 n'apparaît donc jamais dans le fichier produit. À partir de là, chaque valeur
 insérée par ngPost est échappée pour ce format.
 
+**Ou nommez simplement le modèle en conséquence.** Un modèle appelé
+`fiche.json` ou `fiche.xml` n'a besoin d'aucune déclaration : le nom suffit. La
+déclaration l'emporte dès qu'elle est présente, donc un modèle peut porter
+n'importe quel nom et dire quand même ce qu'il produit. Les deux sont utiles :
+nommer est plus court, déclarer survit à un fichier renommé ou partagé, et
+c'est la seule option pour un modèle gardé en `.txt`.
+
+> `yaml` n'est délibérément pas géré, ni en déclaration ni en extension. Le
+> guillemetage d'une valeur YAML dépend de l'endroit où elle se trouve dans le
+> document, et le faire à moitié transformerait silencieusement `yes`, `null`
+> ou `1.0` en un booléen, un nul et un nombre au lieu de votre texte.
+
 **Ce sont les valeurs qui sont échappées, jamais votre modèle.** Les accolades,
 les virgules, les balises et les noms de champs sont à vous et restent
 exactement comme vous les avez tapés — ngPost n'a aucune idée de la forme que
