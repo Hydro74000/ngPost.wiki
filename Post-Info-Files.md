@@ -269,6 +269,11 @@ Tell ngPost which one, in either of these two ways — one is enough:
 - **write `#!json` (or `#!xml`) on a line of its own** inside the model. It is
   a comment, so it never shows up in the file you get.
 
+**Both are worth knowing.** Naming is shorter. Declaring survives a file being
+renamed or shared, and it is the only way for a model you keep as `.txt`. When
+a model does both, **the declaration wins** — so a model can be called anything
+and still say what it produces.
+
 ```json
 #!json
 {
@@ -288,7 +293,13 @@ tags and your field names stay exactly as you typed them.
 > fine. Start from `templates/post_info_json.txt` and this is already done.
 
 A model that says nothing is plain text, and nothing is changed in it: your
-`name =value` sheets keep working exactly as before. YAML is not supported.
+`name =value` sheets keep working exactly as before.
+
+**YAML is not supported**, neither by a name nor by a declaration. Quoting a
+YAML value depends on where it sits in the document, and getting it half right
+would quietly turn `yes`, `null` or `1.0` into a boolean, a null and a number
+instead of your text — a file that opens fine but no longer says what you
+wrote.
 
 ## Your own information, and who sees it
 

@@ -281,6 +281,11 @@ Dites à ngPost lequel, de l'une de ces deux façons — une seule suffit :
 - **écrivez `#!json` (ou `#!xml`) sur une ligne à lui** dans le modèle. C'est
   un commentaire, il n'apparaît donc jamais dans le fichier obtenu.
 
+**Les deux sont utiles.** Nommer est plus court. Déclarer survit à un fichier
+renommé ou partagé, et c'est la seule façon pour un modèle que vous gardez en
+`.txt`. Quand un modèle fait les deux, **la déclaration l'emporte** — un modèle
+peut donc porter n'importe quel nom et dire quand même ce qu'il produit.
+
 ```json
 #!json
 {
@@ -302,8 +307,13 @@ avez tapés.
 > déjà fait.
 
 Un modèle qui ne dit rien est du texte simple, et rien n'y est modifié : vos
-fiches `nom =valeur` continuent de fonctionner exactement comme avant. YAML
-n'est pas géré.
+fiches `nom =valeur` continuent de fonctionner exactement comme avant.
+
+**YAML n'est pas géré**, ni par le nom ni par une déclaration. Le guillemetage
+d'une valeur YAML dépend de l'endroit où elle se trouve dans le document, et le
+faire à moitié transformerait silencieusement `yes`, `null` ou `1.0` en un
+booléen, un nul et un nombre au lieu de votre texte — un fichier qui s'ouvre
+bien mais qui ne dit plus ce que vous aviez écrit.
 
 ## Vos informations, et qui les voit
 
