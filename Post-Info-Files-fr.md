@@ -180,7 +180,7 @@ il ne peut donc pas décrire une variable que ngPost ne gère pas.
 
 | Clé | Exemple | Ce que ça fait |
 |---|---|---|
-| `POST_INFO_TEMPLATE` | `ma_fiche.txt` | votre modèle. Vide (par défaut) = fonctionnalité désactivée |
+| `POST_INFO_TEMPLATE` | `ma_fiche.txt` | votre modèle. Vide (par défaut) = fonctionnalité désactivée. Le renseigner coche aussi *Créer une fiche de post* sur chaque onglet de post : vous choisissez une fois, et plus jamais |
 | `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | où écrire la fiche. Les variables fonctionnent aussi ici, et un chemin relatif est compris depuis le dossier de votre fichier de configuration |
 | `POST_INFO_ONLY_ON_SUCCESS` | `true` (défaut) | pas de fiche pour un post échoué ou incomplet |
 
@@ -320,10 +320,16 @@ bien mais qui ne dit plus ce que vous aviez écrit.
 Un titre, un lien vers un portail, une catégorie : ngPost ne peut pas les
 inventer, c'est vous qui les saisissez.
 
-**Dans l'interface** : dans l'onglet de post, cochez *Créer une fiche de post*,
-puis cliquez sur *Informations du post…*. Chaque `__meta:nom__` utilisé par
-votre modèle apparaît dans le tableau *Vos champs*, en bas de la fenêtre, en
-attente d'une valeur : vous n'avez rien à deviner ni à déclarer.
+**Dans l'interface** : dans l'onglet de post, cliquez sur *Informations du
+post…*. Chaque `__meta:nom__` utilisé par votre modèle apparaît dans le tableau
+*Vos champs*, en bas de la fenêtre, en attente d'une valeur : vous n'avez rien
+à deviner ni à déclarer.
+
+*Créer une fiche de post* est déjà cochée dès que `POST_INFO_TEMPLATE` est
+renseigné dans votre configuration, sur chaque onglet et pour chaque post :
+vous n'avez rien à cocher non plus. Décochez-la pour sauter la fiche d'un post
+en particulier ; vider un onglet pour enfiler le suivant efface les valeurs que
+vous aviez saisies, mais laisse la case tranquille.
 
 **En ligne de commande** :
 

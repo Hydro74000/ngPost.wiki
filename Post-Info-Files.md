@@ -169,7 +169,7 @@ variable ngPost does not actually support.
 
 | Key | Example | What it does |
 |---|---|---|
-| `POST_INFO_TEMPLATE` | `my_sheet.txt` | your model. Empty (the default) means the feature is off |
+| `POST_INFO_TEMPLATE` | `my_sheet.txt` | your model. Empty (the default) means the feature is off. Setting it also ticks *Create a post info file* on every posting tab, so you choose once and never again |
 | `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | where to write the sheet. Variables work here too, and a relative path is understood from the folder of your configuration file |
 | `POST_INFO_ONLY_ON_SUCCESS` | `true` (default) | no sheet for a post that failed or is incomplete |
 
@@ -305,10 +305,15 @@ wrote.
 
 A title, a portal link, a category: ngPost cannot invent those, you type them.
 
-**In the interface**: in the posting tab, tick *Create a post info file*, then
-click *Post information…*. Every `__meta:name__` your model uses appears in the
-*Your fields* table at the bottom of the window, waiting for a value — you have
-nothing to guess and nothing to declare.
+**In the interface**: in the posting tab, click *Post information…*. Every
+`__meta:name__` your model uses appears in the *Your fields* table at the
+bottom of the window, waiting for a value — you have nothing to guess and
+nothing to declare.
+
+*Create a post info file* is already ticked when `POST_INFO_TEMPLATE` is set in
+your configuration, on every tab and for every post, so you have nothing to
+tick either. Untick it to skip the sheet for one post; emptying a tab to queue
+the next one clears the values you typed, but leaves the box alone.
 
 **On the command line**:
 
