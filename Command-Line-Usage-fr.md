@@ -266,6 +266,20 @@ Au premier lancement, si une ancienne configuration existe et que le nouveau fic
 
 Le meme dossier de configuration sert aussi aux donnees utilisateur associees, notamment les profils VPN et la base d'historique structuree par defaut `ngPost_history.sqlite`.
 
+À partir de la **version 5.5**, le dernier segment du dossier est fixé à `ngPost` et ne
+suit plus le nom de l'exécutable/AppImage. Un premier démarrage normal peut
+récupérer un ancien dossier portant un nom dérivé, sans rien écraser. Les
+fichiers de configuration sont copiés ; SQLite et ses fichiers WAL restent à
+leur ancien chemin, que le `POST_DB` récupéré continue de sélectionner. Une
+décision terminée est enregistrée une seule fois. Un échec arrête proprement le
+démarrage et pourra être réessayé.
+
+`--help`, `--version` et une syntaxe invalide ne créent ni ne récupèrent de
+dossier. Un `-c` explicite désactive également cette récupération et conserve
+les modèles relatifs et profils VPN ancrés au fichier choisi. Voir
+[Configuration](Configuration-fr#nom-de-dossier-stable-et-récupération-à-partir-de-la-version-55)
+pour toutes les règles de sécurité et de sélection.
+
 Vous pouvez toujours forcer explicitement un fichier de configuration avec :
 
 ```bash

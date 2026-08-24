@@ -22,7 +22,7 @@ You can still use a specific file for one run:
 ngPost -c /path/to/ngPost.conf
 ```
 
-## Migration from legacy paths
+## Migration from legacy paths (v5.4)
 
 Older versions used different locations:
 
@@ -32,6 +32,39 @@ Older versions used different locations:
 | Windows | `ngPost.conf` next to the executable |
 
 On first launch, if a legacy config exists and the new config file does not, ngPost copies the legacy file to the new location and keeps the original file in place. This lets v5.4+ use the new layout without breaking older installs.
+
+## Stable folder name and adoption (from version 5.5)
+
+Before version 5.5, the last directory segment could still be derived from the
+program file name. Renaming an executable or installing/updating a renamed AppImage
+could therefore create a second configuration folder and make settings or
+history appear to have disappeared. From version 5.5, the segment is always
+exactly `ngPost`, using the paths in the table above.
+
+On the first normal start, when the canonical folder has no configuration or
+history, ngPost can adopt one older name-derived folder:
+
+- `ngPost.conf`, GUI settings, post-info models and persistent VPN profiles are
+  copied atomically, without overwriting existing files;
+- symbolic links, special files, backups and temporary VPN secrets are left
+  untouched;
+- the SQLite database and its WAL/SHM files are **never copied or moved**. An
+  existing `POST_DB` is preserved; if an old default database exists but the
+  config had no usable `POST_DB`, the adopted config points back to that exact
+  old database;
+- the old configuration remains usable with `-c`. When that folder is
+  writable, a snapshot is written as `ngPost.conf.save`, or a timestamped
+  `.save` variant when necessary;
+- if several old folders exist, one is selected and the others are reported
+  and left untouched.
+
+A completed adoption or recorded decision writes
+`.ngPost_config_migration`, making the decision one-shot. A failed adoption
+does not start ngPost on a new empty history: it stops safely and retries on a
+later launch. `--help`, `--version` and invalid syntax do not create or migrate
+the folder. Supplying `-c` bypasses this automatic adoption; relative models
+and VPN profiles continue to resolve from the explicitly selected config
+folder.
 
 ## Related files in the config directory
 

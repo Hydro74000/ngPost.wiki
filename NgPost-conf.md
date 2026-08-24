@@ -189,7 +189,7 @@ If several `NZB_POST_CMD` lines are present, ngPost runs all of them after each 
 | `__originalName__` | Name of that file or folder. |
 | `__rarName__` | Archive name, especially useful when obfuscating. |
 | `__rarPass__` | Archive password. |
-| `__postSize__` | Bytes of the archive and its parity, before yEnc encoding. A `.nfo` copied next to the rar volumes is not counted. |
+| `__postSize__` | Bytes of the prepared payload and its parity, before yEnc encoding. Without compression this is the source payload plus parity. A copied `.nfo` is not counted. |
 | `__postSizeHuman__` | The same size, human readable. |
 | `__sizeInByte__` | Legacy post size, kept unchanged for existing scripts. |
 | `__par2Pct__` | par2 redundancy percentage, **empty when par2 is disabled**. |
@@ -199,8 +199,8 @@ If several `NZB_POST_CMD` lines are present, ngPost runs all of them after each 
 | `__nbArticles__` | Number of articles. |
 | `__nbArticlesPosted__` | Number of articles successfully posted. |
 | `__nbArticlesFailed__` | Number of articles that failed to post. |
-| `__avgSpeed__` | Average upload speed. |
-| `__durationSec__` | Upload duration in seconds. |
+| `__avgSpeed__` | Average speed of the latest transfer attempt. |
+| `__durationSec__` | Active upload duration in seconds, accumulated across resumes. |
 | `__status__` | `success`, `partial` or `failed`. |
 | `__postId__` | Id in the history database, `0` without history. |
 | `__appVersion__` | ngPost version that made the post. |
@@ -270,7 +270,7 @@ you provide. This is what an index asking for a "record sheet" needs.
 | Key | Example | Purpose |
 |-----|---------|---------|
 | `POST_INFO_TEMPLATE` | `my_sheet.txt` | Model to fill in. Empty (default) disables the feature. The model may live anywhere; a relative path is resolved from the folder of this configuration file, so give the **full path** when it lives elsewhere. A line of the model starting with `#` is a comment and is not written to the sheet. |
-| `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | Where to write it. Placeholders work here too. |
+| `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | Where to write it. Non-secret placeholders work here too; secret values such as `__rarPass__` are refused in a file or directory name. |
 | `POST_INFO_ONLY_ON_SUCCESS` | `true` | Default. No sheet for a failed or partial post. |
 | `POST_CMD_TIMEOUT` | `300` | Seconds before a stuck post command is killed (`0` = no limit). |
 | `NZB_UPLOAD_TIMEOUT` | `300` | Same for the NZB upload, which would otherwise block the exit. |

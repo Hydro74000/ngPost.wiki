@@ -112,6 +112,9 @@ modèle et **écrire** la fiche.
 > **Utilisateurs d'AppImage** : le dossier depuis lequel l'AppImage s'exécute
 > n'est pas un endroit sur lequel compter. Posez votre modèle dans votre
 > dossier de configuration ou dans votre dossier personnel.
+> À partir de la version 5.5, un modèle situé dans un ancien dossier de
+> configuration nommé d'après l'exécutable est copié lorsque ngPost récupère ce dossier ;
+> l'original reste disponible aux scripts utilisant `-c`.
 
 > **Utilisateurs de Windows** : `C:\Program Files\...` est en lecture seule pour
 > un utilisateur normal (UAC). N'y mettez ni votre modèle, ni surtout le
@@ -181,11 +184,12 @@ il ne peut donc pas décrire une variable que ngPost ne gère pas.
 | Clé | Exemple | Ce que ça fait |
 |---|---|---|
 | `POST_INFO_TEMPLATE` | `ma_fiche.txt` | votre modèle. Vide (par défaut) = fonctionnalité désactivée. Le renseigner coche aussi *Créer une fiche de post* sur chaque onglet de post : vous choisissez une fois, et plus jamais |
-| `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | où écrire la fiche. Les variables fonctionnent aussi ici, et un chemin relatif est compris depuis le dossier de votre fichier de configuration |
+| `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | où écrire la fiche. Les variables non secrètes fonctionnent aussi ici, et un chemin relatif est compris depuis le dossier de votre fichier de configuration |
 | `POST_INFO_ONLY_ON_SUCCESS` | `true` (défaut) | pas de fiche pour un post échoué ou incomplet |
 
-`POST_INFO_OUTPUT` accepte les mêmes variables que le modèle lui-même, ce qui
-est bien pratique :
+`POST_INFO_OUTPUT` accepte les mêmes variables non secrètes que le modèle
+lui-même, ce qui est bien pratique. Les valeurs secrètes comme `__rarPass__`
+sont volontairement refusées dans un nom de fichier ou de dossier :
 
 ```ini
 # à côté du nzb (le défaut)
@@ -229,7 +233,7 @@ inaperçue.
 
 | Variable | Exemple | ⚠ À lire |
 |---|---|---|
-| `__postSize__` | `2505484398` | octets de **l'archive et de sa parité**, avant encodage yEnc. Un `.nfo` copié à côté des volumes rar n'est *pas* compté |
+| `__postSize__` | `2505484398` | octets du **contenu préparé et de sa parité**, avant encodage yEnc. Sans compression, il s'agit des sources et de leur parité. Un `.nfo` copié à côté des fichiers préparés n'est *pas* compté |
 | `__postSizeHuman__` | `2.33 GB` | la même chose, lisible |
 | `__sizeInByte__` | `2505484398` | **historique**, inchangée pour les scripts existants. Préférez `__postSize__` dans un nouveau modèle |
 
@@ -238,12 +242,12 @@ inaperçue.
 | Variable | Exemple | Signification |
 |---|---|---|
 | `__status__` | `success` | `success`, `partial` ou `failed` |
-| `__nbFiles__` | `42` | fichiers postés |
+| `__nbFiles__` | `42` | fichiers du contenu à poster |
 | `__nbArticles__` | `3600` | articles |
 | `__nbArticlesPosted__` | `3600` | articles passés |
 | `__nbArticlesFailed__` | `0` | articles en échec |
-| `__avgSpeed__` | `12.5 MB/s` | vitesse moyenne |
-| `__durationSec__` | `200` | durée en secondes |
+| `__avgSpeed__` | `12.5 MB/s` | vitesse moyenne de la dernière tentative de transfert |
+| `__durationSec__` | `200` | durée active d'envoi en secondes, cumulée entre les reprises |
 | `__postId__` | `42` | identifiant dans la base d'historique |
 | `__appVersion__` | `5.5` | le ngPost qui a fait le post |
 
@@ -375,8 +379,9 @@ Quand ngPost écrit une fiche contenant le mot de passe :
   avertit dans le journal ; rangez ce genre de fichier dans un dossier que vous
   seul pouvez lire.
 
-À l'export de la fiche d'un ancien post, ngPost demande avant d'inclure le mot
-de passe, et seulement si le modèle le réclame effectivement.
+À l'export de la fiche d'un ancien post, l'interface demande avant d'inclure le
+mot de passe. En ligne de commande, il reste vide sans `--include_password`.
+Dans les deux cas il n'est considéré que si le modèle le réclame effectivement.
 
 ## Un exemple complet
 
@@ -450,8 +455,10 @@ ngPost --export_post_info 42 --post_info_template ma_fiche.txt
 > **Une limite, annoncée franchement** : pour les posts réalisés **avant** la
 > version de ngPost qui a introduit cette fonctionnalité, le pourcentage par2,
 > le nom source et vos propres informations n'ont jamais été enregistrés. Ces
-> lignes ressortent vides, et ngPost vous le dit. Tout le reste (date, nom,
-> taille, archive, mot de passe, groupes) est exact.
+> lignes ressortent vides, et ngPost vous le dit. Les autres valeurs
+> enregistrées sont elles aussi restituées au mieux : le mot de passe est
+> notamment vide s'il n'a pas été stocké ou s'il a été purgé. Un export de
+> l'historique ne le récupère pas depuis un ancien NZB.
 
 ## S'en servir depuis un script
 
@@ -502,7 +509,7 @@ Bon à savoir :
 | aucun fichier | `POST_INFO_TEMPLATE` est-il renseigné ? Le post est-il réussi ? Par défaut rien n'est écrit pour un post échoué (`POST_INFO_ONLY_ON_SUCCESS`) |
 | `cannot read the template ...` | le chemin affiché dans le journal est celui que ngPost a essayé. Un chemin relatif dans la conf est cherché à côté de la conf |
 | `cannot write ...` | le dossier de destination n'existe pas ou ne vous appartient pas. `Program Files` est le grand classique |
-| `refusing to overwrite ...` | la destination est votre nzb, votre modèle, ou un de vos fichiers source. Changez `POST_INFO_OUTPUT` |
+| `refusing to overwrite ...` | la destination est votre nzb, votre modèle, un fichier source/préparé, la base SQLite ou l'historique CSV. Changez `POST_INFO_OUTPUT` |
 | une `__variable__` est restée telle quelle | faute de frappe dans le nom. Le journal liste celles qu'il n'a pas reconnues. Attention, la casse compte |
 | un `%1` de mon texte est devenu un chemin | `%1` est l'alias historique du chemin du nzb, dans `NZB_POST_CMD` uniquement. Dans un modèle il est laissé tel quel, vérifiez que vous ne regardez pas une post-commande |
 | une ligne est vide | normal pour un `__meta:...__` non renseigné, et pour `__par2Pct__` quand par2 est désactivé |

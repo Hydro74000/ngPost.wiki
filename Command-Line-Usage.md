@@ -269,6 +269,19 @@ On first launch, if a legacy configuration exists and the new file does not, ngP
 
 The same configuration directory is also used for related per-user data, including VPN profile files and the default structured history database `ngPost_history.sqlite`.
 
+From **version 5.5**, the final directory name is pinned to `ngPost` and no longer
+follows the executable/AppImage name. A normal first start can adopt an older
+name-derived folder without overwriting anything. Configuration assets are
+copied; SQLite/WAL files remain at their old path and the adopted `POST_DB`
+continues to select them. Completed decisions are recorded once. Failed
+adoptions stop safely and can be retried.
+
+`--help`, `--version` and invalid syntax perform no folder creation or
+adoption. An explicit `-c` also bypasses adoption and keeps relative models and
+VPN profiles anchored to that configuration file. See
+[Configuration](Configuration#stable-folder-name-and-adoption-from-version-55) for the
+complete safety and selection rules.
+
 You can still override the configuration file explicitly with:
 
 ```bash

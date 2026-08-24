@@ -22,7 +22,7 @@ Vous pouvez toujours utiliser un fichier spécifique pour une exécution :
 ngPost -c /path/to/ngPost.conf
 ```
 
-## Migration depuis les anciens chemins
+## Migration depuis les anciens chemins (v5.4)
 
 Les anciennes versions utilisaient d'autres emplacements :
 
@@ -32,6 +32,40 @@ Les anciennes versions utilisaient d'autres emplacements :
 | Windows | `ngPost.conf` à côté de l'exécutable |
 
 Au premier lancement, si une ancienne configuration existe et que le nouveau fichier n'existe pas encore, ngPost copie l'ancien fichier vers le nouvel emplacement et conserve l'original. La v5.4+ peut ainsi utiliser la nouvelle organisation sans casser les installations plus anciennes.
+
+## Nom de dossier stable et récupération (à partir de la version 5.5)
+
+Avant la version 5.5, le dernier segment du dossier pouvait encore être dérivé
+du nom du fichier programme. Renommer un exécutable, ou installer/mettre à jour une
+AppImage renommée, pouvait donc créer un second dossier et donner l'impression
+que la configuration ou l'historique avait disparu. À partir de la version 5.5,
+ce segment est toujours exactement `ngPost`, selon les chemins du tableau ci-dessus.
+
+Lors du premier démarrage normal, si le dossier canonique ne contient ni
+configuration ni historique, ngPost peut récupérer un ancien dossier portant
+un nom dérivé :
+
+- `ngPost.conf`, les réglages de l'interface, les modèles de fiches et les
+  profils VPN persistants sont copiés atomiquement, sans écraser de fichier ;
+- les liens symboliques, fichiers spéciaux, sauvegardes et secrets VPN
+  temporaires restent intacts ;
+- la base SQLite et ses fichiers WAL/SHM ne sont **jamais copiés ni déplacés**.
+  Un `POST_DB` existant est conservé ; si une ancienne base par défaut existe
+  sans `POST_DB` exploitable, la configuration récupérée continue de pointer
+  exactement vers cette ancienne base ;
+- l'ancienne configuration reste utilisable avec `-c`. Si ce dossier est
+  accessible en écriture, une copie est créée sous `ngPost.conf.save`, ou
+  sous une variante `.save` horodatée si nécessaire ;
+- si plusieurs anciens dossiers existent, un seul est choisi ; les autres sont
+  signalés et laissés intacts.
+
+Une récupération terminée ou une décision enregistrée crée
+`.ngPost_config_migration`, ce qui rend la décision unique. En cas d'échec,
+ngPost ne démarre pas sur un historique neuf : il s'arrête proprement et
+réessaie lors d'un lancement ultérieur. `--help`, `--version` et une syntaxe
+invalide ne créent ni ne migrent le dossier. Fournir `-c` désactive cette
+récupération automatique ; les modèles relatifs et les profils VPN restent
+résolus depuis le dossier de configuration explicitement choisi.
 
 ## Fichiers associés dans le dossier de configuration
 

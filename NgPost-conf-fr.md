@@ -189,7 +189,7 @@ Si plusieurs lignes `NZB_POST_CMD` sont présentes, ngPost les exécute toutes a
 | `__originalName__` | Nom de ce fichier ou dossier. |
 | `__rarName__` | Nom de l'archive, utile notamment en cas d'obfuscation. |
 | `__rarPass__` | Mot de passe d'archive. |
-| `__postSize__` | Octets de l'archive et de sa parité, avant encodage yEnc. Un `.nfo` copié à côté des volumes rar n'est pas compté. |
+| `__postSize__` | Octets du contenu préparé et de sa parité, avant encodage yEnc. Sans compression, il s'agit des sources et de leur parité. Un `.nfo` copié n'est pas compté. |
 | `__postSizeHuman__` | La même taille, lisible. |
 | `__sizeInByte__` | Taille historique du post, inchangée pour les scripts existants. |
 | `__par2Pct__` | Pourcentage de redondance par2, **vide quand par2 est désactivé**. |
@@ -199,8 +199,8 @@ Si plusieurs lignes `NZB_POST_CMD` sont présentes, ngPost les exécute toutes a
 | `__nbArticles__` | Nombre d'articles. |
 | `__nbArticlesPosted__` | Nombre d'articles postés avec succès. |
 | `__nbArticlesFailed__` | Nombre d'articles dont le post a échoué. |
-| `__avgSpeed__` | Vitesse moyenne d'envoi. |
-| `__durationSec__` | Durée de l'envoi en secondes. |
+| `__avgSpeed__` | Vitesse moyenne de la dernière tentative de transfert. |
+| `__durationSec__` | Durée active d'envoi en secondes, cumulée entre les reprises. |
 | `__status__` | `success`, `partial` ou `failed`. |
 | `__postId__` | Identifiant dans la base d'historique, `0` sans historique. |
 | `__appVersion__` | Version de ngPost qui a fait le post. |
@@ -275,7 +275,7 @@ demande une « fiche ».
 | Clé | Exemple | Rôle |
 |-----|---------|------|
 | `POST_INFO_TEMPLATE` | `ma_fiche.txt` | Modèle à remplir. Vide (défaut) = fonctionnalité désactivée. Le modèle peut être n'importe où ; un chemin relatif est résolu depuis le dossier de ce fichier de configuration, donnez donc le **chemin complet** s'il est ailleurs. Une ligne du modèle commençant par `#` est un commentaire et n'est pas écrite dans la fiche. |
-| `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | Où l'écrire. Les placeholders fonctionnent aussi ici. |
+| `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | Où l'écrire. Les placeholders non secrets fonctionnent aussi ici ; les valeurs secrètes comme `__rarPass__` sont refusées dans un nom de fichier ou de dossier. |
 | `POST_INFO_ONLY_ON_SUCCESS` | `true` | Défaut. Pas de fiche pour un post échoué ou partiel. |
 | `POST_CMD_TIMEOUT` | `300` | Secondes avant de tuer une commande bloquée (`0` = sans limite). |
 | `NZB_UPLOAD_TIMEOUT` | `300` | Idem pour l'envoi du NZB, qui bloquerait sinon la sortie. |

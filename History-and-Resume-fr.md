@@ -17,6 +17,12 @@ La base suit chaque post jusqu'au niveau des articles :
 
 La base par défaut est stockée à côté du fichier de configuration sous le nom `ngPost_history.sqlite`. Vous pouvez la déplacer avec `POST_DB` ou `--post_db`.
 
+À partir de la version 5.5, ngPost ne crée plus cette base pour `--help`,
+`--version` ou une autre exécution d'inspection. Lorsque la version 5.5 récupère un dossier nommé
+d'après un ancien exécutable/AppImage, une base existante peut volontairement
+rester dans cet ancien dossier : le `POST_DB` récupéré continue de la désigner,
+afin de ne jamais copier ni déplacer un ensemble SQLite/WAL volumineux ou actif.
+
 Consultez [Configuration](Configuration-fr) pour les chemins par défaut.
 
 ## Pourquoi SQLite remplace le CSV
@@ -49,7 +55,7 @@ ngPost --resume_post 42
 
 Ajoutez `--json` aux commandes de liste/vérification lorsque vous voulez une sortie lisible par des scripts.
 
-*Exporter la fiche…* *(à partir de la 5.5)* (bouton ou clic droit dans l'onglet History, `--export_post_info` en ligne de commande) écrit la fiche d'un ancien post à partir d'un modèle que vous fournissez. Les posts réalisés avant l'existence de cette fonctionnalité n'ont ni pourcentage par2, ni nom source, ni métadonnées enregistrés : ces lignes ressortent vides, et ngPost le signale. Voir [Fiches de post](Post-Info-Files-fr).
+*Exporter la fiche…* *(à partir de la version 5.5)* (bouton ou clic droit dans l'onglet History, `--export_post_info` en ligne de commande) écrit la fiche d'un ancien post à partir d'un modèle que vous fournissez. Les posts réalisés avant l'existence de cette fonctionnalité n'ont ni pourcentage par2, ni nom source, ni métadonnées enregistrés : ces lignes ressortent vides, et ngPost le signale. Voir [Fiches de post](Post-Info-Files-fr).
 
 ## Importer l'ancien historique CSV
 

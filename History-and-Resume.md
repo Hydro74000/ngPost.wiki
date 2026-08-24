@@ -17,6 +17,12 @@ The database tracks each post down to the article level:
 
 The default database is stored next to the config file as `ngPost_history.sqlite`. You can move it with `POST_DB` or `--post_db`.
 
+From version 5.5, ngPost no longer creates that database for `--help`,
+`--version` or another inspection-only run. When version 5.5 adopts a configuration folder that was
+named after an older executable/AppImage, an existing database may deliberately
+remain in that old folder: the adopted `POST_DB` keeps pointing to it so a large
+or live SQLite/WAL set is never copied or moved.
+
 See [Configuration](Configuration) for default paths.
 
 ## Why SQLite replaced CSV
@@ -49,7 +55,7 @@ ngPost --resume_post 42
 
 Add `--json` to list/check commands when you need machine-readable output.
 
-*Export info file…* *(from 5.5 on)* (button or right click in the History tab, `--export_post_info` on the command line) writes the record sheet of a past post from a model you provide. Posts made before that feature existed have no par2 percentage, no source name and no metadata recorded: those lines come out empty, and ngPost says so. See [Post info files](Post-Info-Files).
+*Export info file…* *(from version 5.5 on)* (button or right click in the History tab, `--export_post_info` on the command line) writes the record sheet of a past post from a model you provide. Posts made before that feature existed have no par2 percentage, no source name and no metadata recorded: those lines come out empty, and ngPost says so. See [Post info files](Post-Info-Files).
 
 ## Importing legacy CSV history
 

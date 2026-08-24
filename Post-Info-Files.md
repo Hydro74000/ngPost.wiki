@@ -107,6 +107,9 @@ the sheet.
 
 > **AppImage users**: the folder the AppImage runs from is not a place you can
 > rely on. Put your model in your configuration folder or in your home folder.
+> From version 5.5, a model stored in an older executable-named configuration
+> folder is copied when ngPost adopts that folder; the original remains available to
+> scripts using `-c`.
 
 > **Windows users**: `C:\Program Files\...` is read only for a normal user
 > (UAC). Do not put your model, and above all not the produced file, in there.
@@ -170,11 +173,12 @@ variable ngPost does not actually support.
 | Key | Example | What it does |
 |---|---|---|
 | `POST_INFO_TEMPLATE` | `my_sheet.txt` | your model. Empty (the default) means the feature is off. Setting it also ticks *Create a post info file* on every posting tab, so you choose once and never again |
-| `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | where to write the sheet. Variables work here too, and a relative path is understood from the folder of your configuration file |
+| `POST_INFO_OUTPUT` | `__nzbDir__/__nzbName__.info.txt` | where to write the sheet. Non-secret variables work here too, and a relative path is understood from the folder of your configuration file |
 | `POST_INFO_ONLY_ON_SUCCESS` | `true` (default) | no sheet for a post that failed or is incomplete |
 
-`POST_INFO_OUTPUT` accepts the same variables as the model itself, which is
-handy:
+`POST_INFO_OUTPUT` accepts the same non-secret variables as the model itself,
+which is handy. Secret values such as `__rarPass__` are deliberately refused
+in a file or directory name:
 
 ```ini
 # next to the nzb (the default)
@@ -217,7 +221,7 @@ about it in the log, so a typo is visible rather than silent.
 
 | Variable | Example | ⚠ Read this |
 |---|---|---|
-| `__postSize__` | `2505484398` | bytes of **the archive and its parity**, before yEnc encoding. A `.nfo` copied next to the rar volumes is *not* counted |
+| `__postSize__` | `2505484398` | bytes of **the prepared payload and its parity**, before yEnc encoding. Without compression this is the source payload plus parity. A `.nfo` copied next to prepared files is *not* counted |
 | `__postSizeHuman__` | `2.33 GB` | the same, readable |
 | `__sizeInByte__` | `2505484398` | **legacy**, kept unchanged for existing scripts. Prefer `__postSize__` in a new model |
 
@@ -226,12 +230,12 @@ about it in the log, so a typo is visible rather than silent.
 | Variable | Example | Meaning |
 |---|---|---|
 | `__status__` | `success` | `success`, `partial` or `failed` |
-| `__nbFiles__` | `42` | posted files |
+| `__nbFiles__` | `42` | payload files |
 | `__nbArticles__` | `3600` | articles |
 | `__nbArticlesPosted__` | `3600` | articles that went through |
 | `__nbArticlesFailed__` | `0` | articles that failed |
-| `__avgSpeed__` | `12.5 MB/s` | average speed |
-| `__durationSec__` | `200` | duration in seconds |
+| `__avgSpeed__` | `12.5 MB/s` | average speed of the latest transfer attempt |
+| `__durationSec__` | `200` | active upload duration in seconds, accumulated across resumes |
 | `__postId__` | `42` | id in the history database |
 | `__appVersion__` | `5.5` | the ngPost that made the post |
 
@@ -356,8 +360,9 @@ When ngPost writes a sheet containing the password:
 - **On Windows**, the file inherits the permissions of its folder. ngPost warns
   you in the log; put such files in a folder only you can read.
 
-When exporting the sheet of an older post, ngPost asks before including the
-password, and only when the model actually asks for it.
+When exporting the sheet of an older post, the GUI asks before including the
+password. The CLI leaves it empty unless `--include_password` is supplied. In
+both cases it is considered only when the model actually asks for it.
 
 ## A complete example
 
@@ -431,8 +436,9 @@ ngPost --export_post_info 42 --post_info_template my_sheet.txt
 > **One limit, stated plainly**: for posts made **before** the ngPost version
 > that introduced this feature, the par2 percentage, the source name and your
 > own information were never recorded. Those lines come out empty, and ngPost
-> tells you so. Everything else (date, name, size, archive, password, groups)
-> is exact.
+> tells you so. Other recorded values are best effort too: in particular, the
+> password is empty when it was not stored or has since been purged. A history
+> export does not recover it from an old NZB.
 
 ## Using it from a script
 
@@ -483,7 +489,7 @@ Good to know:
 | no file at all | is `POST_INFO_TEMPLATE` set? Is the post a success? By default nothing is written for a failed post (`POST_INFO_ONLY_ON_SUCCESS`) |
 | `cannot read the template ...` | the path in the log is the one ngPost tried. A relative path in the conf is looked up next to the conf |
 | `cannot write ...` | the destination folder does not exist or is not yours to write in. `Program Files` is a classic |
-| `refusing to overwrite ...` | the destination is your nzb, your model, or one of your source files. Change `POST_INFO_OUTPUT` |
+| `refusing to overwrite ...` | the destination is your nzb, model, source/prepared file, SQLite database or CSV history. Change `POST_INFO_OUTPUT` |
 | a `__variable__` stayed as is | typo in the name. The log lists the ones it did not recognise. Beware, it is case sensitive |
 | a `%1` in my text became a path | `%1` is the historical alias of the nzb path in `NZB_POST_CMD` only. In a model it is left alone, but check you are not looking at a post command |
 | a line is empty | normal for a `__meta:...__` you did not fill in, and for `__par2Pct__` when par2 is off |
