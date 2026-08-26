@@ -191,6 +191,15 @@ POST_INFO_OUTPUT = /home/me/index_inbox/__nzbName__.txt
 POST_INFO_OUTPUT = /home/me/sheets/__meta:category__/__nzbName__.txt
 ```
 
+**One post can go somewhere else.** In the *Post information…* window, the
+*Write it to:* field is empty by default and shows your configured
+destination in grey: the post is following it, and will keep following it if
+you change your configuration later. Type a path there — or pick a folder with
+the **…** button — and this post alone writes its sheet there. The line under
+the field resolves the variables, so you see the real path before posting
+rather than `__nzbDir__/__nzbName__.info.txt`. Ticking *Use this model for my
+next posts too* saves the destination as your new default alongside the model.
+
 `POST_INFO_ONLY_ON_SUCCESS` is on by default because an index importing these
 files automatically has no use for a sheet describing a broken post.
 

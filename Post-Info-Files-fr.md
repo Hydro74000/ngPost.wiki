@@ -202,6 +202,16 @@ POST_INFO_OUTPUT = /home/moi/index_inbox/__nzbName__.txt
 POST_INFO_OUTPUT = /home/moi/fiches/__meta:categorie__/__nzbName__.txt
 ```
 
+**Un post peut aller ailleurs.** Dans la fenêtre *Informations du post…*, le
+champ *L'écrire dans :* est vide par défaut et affiche votre destination
+configurée en gris : le post la suit, et continuera de la suivre si vous
+changez votre configuration plus tard. Tapez-y un chemin — ou choisissez un
+dossier avec le bouton **…** — et ce post-là seul y écrira sa fiche. La ligne
+sous le champ résout les variables : vous voyez le vrai chemin avant de
+poster, pas `__nzbDir__/__nzbName__.info.txt`. Cocher *Utiliser ce modèle pour
+mes prochains posts* enregistre la destination comme nouveau défaut, en même
+temps que le modèle.
+
 `POST_INFO_ONLY_ON_SUCCESS` est actif par défaut parce qu'un index qui importe
 ces fichiers automatiquement n'a que faire d'une fiche décrivant un post cassé.
 
