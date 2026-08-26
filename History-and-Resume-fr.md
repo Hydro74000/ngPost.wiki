@@ -21,7 +21,10 @@ La base par défaut est stockée à côté du fichier de configuration sous le n
 `--version` ou une autre exécution d'inspection. Lorsque la version 5.5 récupère un dossier nommé
 d'après un ancien exécutable/AppImage, une base existante peut volontairement
 rester dans cet ancien dossier : le `POST_DB` récupéré continue de la désigner,
-afin de ne jamais copier ni déplacer un ensemble SQLite/WAL volumineux ou actif.
+afin de ne jamais copier ni déplacer un ensemble SQLite/WAL volumineux ou
+actif. Un script qui passe encore `-c <ancien dossier>/ngPost.conf` écrirait
+alors dans une base *différente* — voir
+[Configuration](Configuration-fr#un-script-qui-continue-de-désigner-lancien-fichier).
 
 Consultez [Configuration](Configuration-fr) pour les chemins par défaut.
 

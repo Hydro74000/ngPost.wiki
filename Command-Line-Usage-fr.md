@@ -280,6 +280,13 @@ les modèles relatifs et profils VPN ancrés au fichier choisi. Voir
 [Configuration](Configuration-fr#nom-de-dossier-stable-et-récupération-à-partir-de-la-version-55)
 pour toutes les règles de sécurité et de sélection.
 
+Une chose à savoir avant de figer un script sur l'ancien fichier : il n'a pas
+de ligne `POST_DB` et enregistrerait donc ses posts dans une base différente de
+celle qu'utilise la configuration récupérée. ngPost le signale à chaque
+lancement concerné, et
+[Configuration](Configuration-fr#un-script-qui-continue-de-désigner-lancien-fichier)
+donne les deux façons de conserver un historique unique.
+
 Vous pouvez toujours forcer explicitement un fichier de configuration avec :
 
 ```bash

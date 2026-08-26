@@ -282,6 +282,12 @@ VPN profiles anchored to that configuration file. See
 [Configuration](Configuration#stable-folder-name-and-adoption-from-version-55) for the
 complete safety and selection rules.
 
+One thing to know before pinning a script to the old file: it has no
+`POST_DB` line, so it would record its posts in a different database from the
+one the adopted configuration uses. ngPost says so on every such run, and
+[Configuration](Configuration#a-script-that-keeps-pointing-at-the-old-file)
+gives the two ways to keep a single history.
+
 You can still override the configuration file explicitly with:
 
 ```bash

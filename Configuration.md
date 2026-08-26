@@ -52,9 +52,10 @@ history, ngPost can adopt one older name-derived folder:
   existing `POST_DB` is preserved; if an old default database exists but the
   config had no usable `POST_DB`, the adopted config points back to that exact
   old database;
-- the old configuration remains usable with `-c`. When that folder is
-  writable, a snapshot is written as `ngPost.conf.save`, or a timestamped
-  `.save` variant when necessary;
+- the old configuration file still reads the same settings with `-c`, but it
+  no longer records its posts in the same database — see the note below. When
+  that folder is writable, a snapshot is written as `ngPost.conf.save`, or a
+  timestamped `.save` variant when necessary;
 - if several old folders exist, one is selected and the others are reported
   and left untouched.
 
@@ -66,6 +67,24 @@ the folder. Supplying `-c` bypasses this automatic adoption; relative models
 and VPN profiles continue to resolve from the explicitly selected config
 folder.
 
+### A script that keeps pointing at the old file
+
+Adoption copies, it never moves, so a cron job passing
+`-c <old folder>/ngPost.conf` keeps working — same servers, same options. One
+thing does change: that old file has no `POST_DB` line, so it falls back to
+the *default* database, which is now the one in the new folder, while the
+adopted configuration points at the database left in the old one. Nothing is
+lost, but the history quietly ends up in two files.
+
+ngPost says so when it adopts the folder, and again on every run that passes
+that exact file, naming both databases. Two ways out, either is enough:
+
+- point the script at the new `ngPost.conf`; or
+- add a `POST_DB = <path to the old database>` line to the old file.
+
+A configuration that already chooses its own `POST_DB`, and any file outside
+the adopted folder, are never concerned.
+
 ## Related files in the config directory
 
 The same directory is also used for per-user ngPost data:
@@ -74,6 +93,25 @@ The same directory is also used for per-user ngPost data:
 - `ngPost_history.sqlite`: default structured SQLite post history database.
 - `vpn/`: imported OpenVPN/WireGuard profile files.
 - `vpn/runtime/`: short-lived VPN authentication files while a VPN connection is active.
+
+## Checking for a new version
+
+`CHECK_FOR_UPDATES` is on by default: ngPost asks GitHub once a day whether a
+newer release exists. It stays on the channel your build belongs to.
+
+- A **stable** build is only ever offered another stable release. An unstable
+  build published in the meantime is ignored, so nothing pulls you onto a test
+  version by accident.
+- An **unstable** build follows the unstable channel, and also accepts the
+  stable release it leads to: `5.5-unstable` is superseded by a later
+  `5.5-unstable`, and by `5.5` when it comes out.
+
+**AppImage** users are the exception: the check is skipped entirely, because an
+AppImage carries its own zsync update information and is updated by the tool
+that installed it.
+
+Set `CHECK_FOR_UPDATES = false`, or untick the box in the preferences, and
+ngPost never contacts GitHub.
 
 ## History database
 

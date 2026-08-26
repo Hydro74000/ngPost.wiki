@@ -53,9 +53,11 @@ un nom dérivé :
   Un `POST_DB` existant est conservé ; si une ancienne base par défaut existe
   sans `POST_DB` exploitable, la configuration récupérée continue de pointer
   exactement vers cette ancienne base ;
-- l'ancienne configuration reste utilisable avec `-c`. Si ce dossier est
-  accessible en écriture, une copie est créée sous `ngPost.conf.save`, ou
-  sous une variante `.save` horodatée si nécessaire ;
+- l'ancien fichier de configuration lit toujours les mêmes réglages avec
+  `-c`, mais il n'enregistre plus ses posts dans la même base — voir la note
+  ci-dessous. Si ce dossier est accessible en écriture, une copie est créée
+  sous `ngPost.conf.save`, ou sous une variante `.save` horodatée si
+  nécessaire ;
 - si plusieurs anciens dossiers existent, un seul est choisi ; les autres sont
   signalés et laissés intacts.
 
@@ -67,6 +69,26 @@ invalide ne créent ni ne migrent le dossier. Fournir `-c` désactive cette
 récupération automatique ; les modèles relatifs et les profils VPN restent
 résolus depuis le dossier de configuration explicitement choisi.
 
+### Un script qui continue de désigner l'ancien fichier
+
+La récupération copie, elle ne déplace jamais : une tâche cron qui passe
+`-c <ancien dossier>/ngPost.conf` continue donc de fonctionner — mêmes
+serveurs, mêmes options. Une chose change pourtant : cet ancien fichier n'a
+pas de ligne `POST_DB`, il retombe donc sur la base *par défaut*, qui est
+désormais celle du nouveau dossier, alors que la configuration récupérée
+pointe vers la base restée dans l'ancien. Rien n'est perdu, mais l'historique
+se retrouve discrètement dans deux fichiers.
+
+ngPost le dit au moment de la récupération, puis à chaque lancement qui passe
+ce fichier précis, en nommant les deux bases. Deux sorties, l'une ou l'autre
+suffit :
+
+- faites pointer le script vers le nouveau `ngPost.conf` ; ou
+- ajoutez une ligne `POST_DB = <chemin de l'ancienne base>` à l'ancien fichier.
+
+Une configuration qui choisit déjà son propre `POST_DB`, et tout fichier situé
+hors du dossier récupéré, ne sont jamais concernés.
+
 ## Fichiers associés dans le dossier de configuration
 
 Le même dossier sert aussi aux données utilisateur de ngPost :
@@ -75,6 +97,26 @@ Le même dossier sert aussi aux données utilisateur de ngPost :
 - `ngPost_history.sqlite` : base SQLite d'historique structurée par défaut.
 - `vpn/` : profils OpenVPN/WireGuard importés.
 - `vpn/runtime/` : fichiers d'authentification VPN temporaires pendant une connexion active.
+
+## Vérification des nouvelles versions
+
+`CHECK_FOR_UPDATES` est actif par défaut : ngPost demande à GitHub une fois
+par jour s'il existe une version plus récente. Il reste sur le canal auquel
+appartient votre build.
+
+- Une version **stable** ne se voit proposer que d'autres versions stables.
+  Une version instable publiée entre-temps est ignorée : rien ne vous fait
+  basculer par accident sur une version de test.
+- Une version **instable** suit le canal instable, et accepte aussi la version
+  stable à laquelle il mène : `5.5-unstable` est remplacée par une
+  `5.5-unstable` ultérieure, et par `5.5` à sa sortie.
+
+Les utilisateurs d'**AppImage** font exception : la vérification est
+entièrement ignorée, car une AppImage embarque ses propres informations de
+mise à jour zsync et se met à jour par l'outil qui l'a installée.
+
+Mettez `CHECK_FOR_UPDATES = false`, ou décochez la case dans les préférences,
+et ngPost ne contacte jamais GitHub.
 
 ## Base d'historique
 

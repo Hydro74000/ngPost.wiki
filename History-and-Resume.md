@@ -21,7 +21,9 @@ From version 5.5, ngPost no longer creates that database for `--help`,
 `--version` or another inspection-only run. When version 5.5 adopts a configuration folder that was
 named after an older executable/AppImage, an existing database may deliberately
 remain in that old folder: the adopted `POST_DB` keeps pointing to it so a large
-or live SQLite/WAL set is never copied or moved.
+or live SQLite/WAL set is never copied or moved. A script still passing
+`-c <old folder>/ngPost.conf` would then write to a *different* database — see
+[Configuration](Configuration#a-script-that-keeps-pointing-at-the-old-file).
 
 See [Configuration](Configuration) for default paths.
 
